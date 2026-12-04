@@ -1,0 +1,1 @@
+# Olympus 360 Online Database - Game saves. One game per line: TITLEID=Game name (see FORMAT.md)
