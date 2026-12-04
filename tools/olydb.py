@@ -4,7 +4,7 @@ Created by V£XNØIR. The formats are described in FORMAT.md. Everything here mu
 own readers (src/oly_db.c, src/oly_zip.c, src/oly_patch.c, src/oly_stfs.c)."""
 import hashlib, io, re, struct, zipfile
 
-KINDS = {'save': 'saves', 'cheats': 'mods', 'files': 'mods'}     # kind -> part of the database
+KINDS = {'save': 'saves', 'cheats': 'mods', 'files': 'mods', 'patch': 'mods'}     # kind -> part of the database
 PROGRAMS = ('.xex', '.xbe', '.exe', '.dll', '.com', '.bat', '.cmd', '.ps1', '.sh', '.scr', '.msi', '.lnk')
 MAX_UPLOAD = 30 << 20          # zip as uploaded
 MAX_FILES = 200

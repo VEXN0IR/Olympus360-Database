@@ -6,7 +6,7 @@ Python 3 standard library only.
 
   check_upload.py issue --event EVENT.json [--add] [--out report.md]
       GitHub Actions: reads the upload form from the issue, downloads the attached file.
-  check_upload.py local --kind save|cheats|files --titleid ID --game NAME --name NAME
+  check_upload.py local --kind save|cheats|files|patch --titleid ID --game NAME --name NAME
                         [--author A] [--description D] [--id ID] [--add] FILE
       the same checks on a file you have (FILE = .zip, or a .savepatch / save package)
 
@@ -14,11 +14,11 @@ Exit code 0 = the upload is fine (and was added with --add), 1 = refused (report
 import argparse, hashlib, json, os, re, sys, urllib.request
 from urllib.parse import urlparse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import olydb
+import olydb, olypatch
 from olydb import Refused
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-KIND_OF_FORM = {'game save': 'save', 'cheats (.savepatch)': 'cheats', 'mod files': 'files'}
+KIND_OF_FORM = {'game save': 'save', 'cheats (.savepatch)': 'cheats', 'mod files': 'files', 'game patch (patch.txt)': 'patch'}
 ATTACH_HOSTS = ('github.com', 'objects.githubusercontent.com', 'private-user-images.githubusercontent.com',
                 'user-images.githubusercontent.com')
 
@@ -96,7 +96,7 @@ def check(kind, tid, game, name, author, description, files):
     author = olydb.clean(author, olydb.FIELD_MAX['author']) or 'anonymous'
     description = olydb.clean(description, olydb.FIELD_MAX['description'])
     if kind not in olydb.KINDS:
-        raise Refused('Choose what you are uploading: Game save, Cheats (.savepatch) or Mod files.')
+        raise Refused('Choose what you are uploading: Game save, Cheats (.savepatch), Mod files or Game patch (patch.txt).')
     if not game:
         raise Refused('Fill in the game name.')
     if not name:
@@ -136,6 +136,8 @@ def check(kind, tid, game, name, author, description, files):
         shown = tid + '.savepatch'
         files = [(shown, pats[0][1].replace(b'\r\n', b'\n').replace(b'\n', b'\r\n'))]
         notes.append('%d cheat(s): %s.' % (len(names), ', '.join(names[:12]) + (' ...' if len(names) > 12 else '')))
+    elif kind == 'patch':
+        name, shown, files = check_patch(tid, name, files, notes)
     else:
         bad = [n for n, _ in files if olydb.is_program(n)]
         if bad:
@@ -149,6 +151,47 @@ def check(kind, tid, game, name, author, description, files):
         notes.append('%d mod file(s), %d bytes, copied into the game\'s folder on install.' % (len(files), sum(len(b) for _, b in files)))
     man = olydb.manifest(kind, tid, game, name, author, description, shown)
     return olydb.stored_zip([('olympus.txt', man)] + files), notes, (tid, game, name, author, description)
+
+
+def check_patch(tid, name, files, notes):
+    """a game patch: patch.txt (FORMAT.md, Game patches) and the data files it uses, nothing else"""
+    tops = {n.split('/')[0] for n, _ in files if '/' in n}
+    if tops and len(tops) == 1 and all('/' in n for n, _ in files):          # zipped with its folder: drop the folder
+        files = [(n.split('/', 1)[1], b) for n, b in files]
+    pt = [b for n, b in files if n.lower() == 'patch.txt']
+    if len(pt) != 1:
+        raise Refused('A game patch upload is a .zip with patch.txt at the top (and the data files it uses).')
+    try:
+        p = olypatch.parse(pt[0])
+    except olypatch.PatchError as e:
+        raise Refused('patch.txt: %s.' % e)
+    k = p['keys']
+    if k['titleid'].upper() != tid:
+        raise Refused('patch.txt is for title %s, the form says %s.' % (k['titleid'].upper(), tid))
+    used = olypatch.blobs_used(p)
+    blobs = {n: b for n, b in files if n in used}
+    extra = [n for n, _ in files if n.lower() != 'patch.txt' and n not in used]
+    if extra:
+        raise Refused('The zip may only hold patch.txt and the data files it uses (blob lines). Not used: %s.' % ', '.join(extra[:5]))
+    bad = [n for n in blobs if olydb.is_program(n) or not olydb.safe_name(n) or '/' in n]
+    if bad:
+        raise Refused('These data files can\'t be used: %s.' % ', '.join(bad[:5]))
+    try:
+        size = olypatch.lint(p, blobs)
+    except olypatch.PatchError as e:
+        raise Refused('patch.txt: %s.' % e)
+    pname = olydb.clean(k['name'], olydb.FIELD_MAX['name'])
+    if pname != name:
+        notes.append('Name taken from patch.txt ("%s"): Olympus knows an installed patch by it.' % pname)
+    conds = sum(1 for _, _, c in p['ops'] if c)
+    notes.append('Game patch for %s (%s bytes, SHA-1 %s): %d setting(s)%s, %d operation(s) (%d depend on the settings), '
+                 '%d data file(s); the file ends up %d bytes. Olympus keeps the untouched file and can remove it.'
+                 % (k['file'], k['size'], k['original'].lower(), len(p['settings']),
+                    (' (' + ', '.join(l for _, l, _ in p['settings']) + ')') if p['settings'] else '', len(p['ops']), conds, len(blobs), size))
+    for a in p['actions']:
+        notes.append('Action "%s": copies USB:\\...\\%s (with %s in it) into the game\'s %s.' % (a[1], a[2], a[4], a[3]))
+    text = pt[0].replace(b'\r\n', b'\n').replace(b'\r', b'\n').replace(b'\n', b'\r\n')
+    return pname, 'patch.txt', [('patch.txt', text)] + sorted(blobs.items())
 
 
 def add(kind, item_id, z, meta):

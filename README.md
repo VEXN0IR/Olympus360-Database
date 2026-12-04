@@ -1,6 +1,6 @@
 # Olympus 360 Online Database
 
-Game saves, cheats and mods for **Olympus 360 Save Tool** on the Xbox 360.
+Game saves, cheats, mods and game patches for **Olympus 360 Save Tool** on the Xbox 360.
 Created by **V£XNØIR**.
 
 Repository: <https://github.com/VEXN0IR/Olympus360-Database>
@@ -11,7 +11,7 @@ Olympus 360 reads this repository directly: on the console, open **Online Databa
 | Section | What's in it | What Olympus does with it |
 |---|---|---|
 | **Game saves** (`saves/`) | Xbox 360 save packages | Installs the save into the profile you choose, re-signed for your console |
-| **Mods and Patches** (`mods/`) | Cheats (`.savepatch`) and mod files | Cheats appear under **HDD Saves > profile > X (Cheats)**; mod files are copied into the game's folder (with a backup) |
+| **Mods and Patches** (`mods/`) | Cheats (`.savepatch`), mod files and game patches | Cheats appear under **HDD Saves > profile > X (Cheats)**; mod files are copied into the game's folder (with a backup); game patches change the game's file with the settings you pick, and come out again with **Remove** |
 
 ## Using it without the internet on the console
 
@@ -36,6 +36,9 @@ minutes and replies; a maintainer then adds it (label **approved**) and it's in 
   Test it on your own save first (put it in `Hdd1:\Olympus360\Patches\` and use **X (Cheats)**).
 - **Mod files**: a `.zip` of the files exactly as they go into the game's folder
   (e.g. `media/textures/radar.txd`). Data files only - programs (`.xex`, `.xbe`, `.exe`, ...) are refused.
+- **Game patch**: a `.zip` with `patch.txt` and the data files it uses (format: [FORMAT.md](FORMAT.md#game-patches-patchtxt)).
+  It holds only what the patch puts into the game file - never the game file itself. Choose **Game patch
+  (patch.txt)** in the form; the Name comes from `name=` in `patch.txt`.
 
 **Rules**: your own work or shared with permission; no programs, no whole games, no game files you may
 not share; nothing harmful. Uploads that break these are removed.
@@ -49,6 +52,7 @@ not share; nothing harmful. Uploads that break these are removed.
   runs it on every upload issue and, once a maintainer adds the **approved** label, commits the item.
 - Maintainers can check and add a file by hand:
   `python3 tools/check_upload.py local --kind cheats --titleid 5454081A --game "Bully: Scholarship Edition" --name "Max money" --author you --id 7 --add file.savepatch`
+  (game patches: `--kind patch ... patch.zip`; `tools/olypatch.py` reads and applies them like Olympus does)
 
 ## Setting up this repository (maintainer, once)
 

@@ -79,6 +79,27 @@ check('files: programs and unsafe names refused, data files kept with their fold
       and zipfile.ZipFile(io.BytesIO(check_upload.check('files', '545400A3', 'GTA', 'HD radar', '', '', [('models/radar.txd', b'xyz')])[0])).namelist()
       == ['olympus.txt', 'models/radar.txd'])
 
+# --- game patches (patch.txt, FORMAT.md)
+PT = ('; test patch\r\nolympatch=1\r\nname=Test Fix\r\ngame=GTA San Andreas\r\ntitleid=545400A3\r\nfile=default.xbe\r\n'
+      'original=' + 'ab' * 20 + '\r\nsize=8192\r\nabout=Testing\r\nsetting=look|Look|a=First|b=Second\r\n'
+      'action=usbcopy|Copy it|Out\\data|Mine\\data|marker.txt\r\n'
+      'append 1000\r\nsite 10 0102 0304\r\nwrite 20 AA if look=b\r\nblob 2000 code.bin\r\ndigests xbe\r\n').encode()
+z, notes, meta = check_upload.check('patch', '545400a3', 'GTA San Andreas', 'Different name', 'me', '', check_upload.files_of('x.zip', zipped([('Test Fix/patch.txt', PT), ('Test Fix/code.bin', b'\x90' * 16)])))
+zz = zipfile.ZipFile(io.BytesIO(z))
+check('patch: zipped in its folder -> stored zip olympus.txt, patch.txt, data file; kind patch; name from patch.txt',
+      zz.namelist() == ['olympus.txt', 'patch.txt', 'code.bin'] and b'kind=patch' in zz.read('olympus.txt') and b'name=Test Fix' in zz.read('olympus.txt')
+      and meta[2] == 'Test Fix' and any('Look' in n for n in notes) and any('Copy it' in n for n in notes))
+check('patch: wrong title, extra file, missing data file, broken patch.txt, write past the end, program as data -> refused',
+      all(refused(check_upload.check, 'patch', t, 'G', 'n', '', '', fl) for t, fl in (
+          ('41560817', [('patch.txt', PT), ('code.bin', b'x')]),
+          ('545400A3', [('patch.txt', PT), ('code.bin', b'x'), ('readme.txt', b'hi')]),
+          ('545400A3', [('patch.txt', PT)]),
+          ('545400A3', [('patch.txt', PT.replace(b'if look=b', b'if look=c')), ('code.bin', b'x')]),
+          ('545400A3', [('patch.txt', PT.replace(b'write 20 AA', b'write 3000 AA')), ('code.bin', b'x')]),
+          ('545400A3', [('patch.txt', PT.replace(b'code.bin', b'code.xbe')), ('code.xbe', b'x')]),
+          ('545400A3', [('notpatch.txt', PT)]))))
+check('patch: the form option maps to kind patch', check_upload.KIND_OF_FORM['game patch (patch.txt)'] == 'patch')
+
 # --- zips and fields
 check('zip: not a zip, password-protected marker, too many files, title ID, missing name -> refused',
       refused(olydb.unpack, b'PK\x03\x04garbage') and refused(olydb.unpack, zipped([('f%d' % i, b'') for i in range(250)]))
