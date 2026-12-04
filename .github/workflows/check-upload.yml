@@ -1,0 +1,60 @@
+# Olympus 360 Online Database - checks every upload (an issue made with the upload form) and adds it
+# to the database when a maintainer gives it the "approved" label. Created by V£XNØIR.
+# The issue text is never put into a shell command: the checker reads it from the event file.
+name: Check upload
+on:
+  issues:
+    types: [opened, edited, labeled]
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: database
+  cancel-in-progress: false
+jobs:
+  check:
+    # upload issues (the form's label, or its title if the label didn't exist yet); a label only counts when it's "approved"
+    if: >-
+      (contains(github.event.issue.labels.*.name, 'upload') || startsWith(github.event.issue.title, '[Upload]'))
+      && github.event.issue.state == 'open'
+      && (github.event.action != 'labeled' || github.event.label.name == 'approved')
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ISSUE: ${{ github.event.issue.number }}
+      ADD: ${{ github.event.action == 'labeled' && github.event.label.name == 'approved' && 'yes' || 'no' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Labels
+        run: |
+          gh label create upload --color 5319e7 --description "An upload for the database" 2>/dev/null || true
+          gh label create checked --color 0e8a16 --description "The checker found no problems" 2>/dev/null || true
+          gh label create needs-fix --color d93f0b --description "The checker refused it" 2>/dev/null || true
+          gh label create approved --color fbca04 --description "Maintainer: add it to the database" 2>/dev/null || true
+          gh issue edit "$ISSUE" --add-label upload || true
+      - name: Check the upload
+        id: check
+        run: |
+          if [ "$ADD" = yes ]; then python3 tools/check_upload.py issue --event "$GITHUB_EVENT_PATH" --out report.md --add
+          else python3 tools/check_upload.py issue --event "$GITHUB_EVENT_PATH" --out report.md; fi
+        continue-on-error: true
+      - name: Add it to the database
+        if: env.ADD == 'yes' && steps.check.outcome == 'success'
+        run: |
+          git config user.name "olympus360-db-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add saves mods
+          git commit -m "Add upload #$ISSUE"
+          git push
+          gh issue edit "$ISSUE" --remove-label needs-fix --add-label checked || true
+          gh issue comment "$ISSUE" --body-file report.md
+          gh issue close "$ISSUE" --reason completed
+      - name: Reply
+        if: env.ADD != 'yes' || steps.check.outcome != 'success'
+        run: |
+          if [ "${{ steps.check.outcome }}" = success ]; then gh issue edit "$ISSUE" --remove-label needs-fix --add-label checked || true
+          else gh issue edit "$ISSUE" --remove-label checked --add-label needs-fix || true; fi
+          gh issue comment "$ISSUE" --body-file report.md
