@@ -1,0 +1,2 @@
+# file|kind|sha1|bytes|author|name|description (see FORMAT.md)
+545400A3-1.zip|patch|a92fa1b612abd187b11d7bc3b4b9b0f7cdd6ee50|8733|V£XNØIR|360 GTA SA+|Full screen widescreen + HUD in the corners, PS2 atmosphere, traffic, peds and draw distance
