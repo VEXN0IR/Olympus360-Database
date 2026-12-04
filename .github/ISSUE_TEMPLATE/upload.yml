@@ -1,0 +1,70 @@
+name: Upload to the Olympus 360 Database
+description: Share a game save, cheats (.savepatch) or mod files with every Olympus 360 user.
+title: "[Upload] "
+labels: ["upload"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for sharing! A checker robot tests your upload within a few minutes and replies below.
+        When it's fine, a maintainer adds it to the database and it shows up in Olympus 360 under
+        **Online Database**. How to make each kind of file: see the [README](../blob/main/README.md#uploading).
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What are you uploading?
+      options:
+        - Game save
+        - Cheats (.savepatch)
+        - Mod files
+    validations:
+      required: true
+  - type: input
+    id: titleid
+    attributes:
+      label: Title ID
+      description: 8 hex digits. Olympus shows it in a save's Details (e.g. 5454081A for Bully).
+      placeholder: 5454081A
+    validations:
+      required: true
+  - type: input
+    id: game
+    attributes:
+      label: Game
+      placeholder: "Bully: Scholarship Edition"
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Name
+      description: Short - it's what the list on the console shows (at most 63 characters).
+      placeholder: 100% story save
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: One or two lines (at most 119 characters).
+  - type: input
+    id: credit
+    attributes:
+      label: Credit
+      description: The name shown as the author. Leave it empty to use your GitHub name.
+  - type: textarea
+    id: file
+    attributes:
+      label: Your file
+      description: Drag your .zip (or .savepatch) into this box and wait until the link appears.
+    validations:
+      required: true
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Rules
+      options:
+        - label: This is my own work, or I have permission to share it.
+          required: true
+        - label: No programs (.xex, .xbe, .exe ...), no whole games, no game files I may not share.
+          required: true
