@@ -1,2 +1,0 @@
-# file|kind|sha1|bytes|author|name|description (see FORMAT.md)
-5454081A-s1.zip|cheats|0787bf55ce3da15c0a8bd298b9cacede142cecdf|800|V£XNØIR|Checksum fix (after your own edits)|Proves and rewrites Bully's save checksum. Tick it together with your own patches.
