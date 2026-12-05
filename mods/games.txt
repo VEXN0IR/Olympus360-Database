@@ -1,3 +1,4 @@
 # Olympus 360 Online Database - Mods and Patches. One game per line: TITLEID=Game name (see FORMAT.md)
 5454081A=Bully: Scholarship Edition
+5454000E=Grand Theft Auto III
 545400A3=Grand Theft Auto: San Andreas
