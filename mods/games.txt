@@ -2,3 +2,4 @@
 5454081A=Bully: Scholarship Edition
 5454000E=Grand Theft Auto III
 545400A3=Grand Theft Auto: San Andreas
+54540073=Grand Theft Auto: Vice City
