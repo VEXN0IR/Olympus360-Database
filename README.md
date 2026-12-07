@@ -21,10 +21,28 @@ Olympus 360 reads this repository directly: on the console, open **Online Databa
 
 ## Uploading
 
-Anyone with a GitHub account can upload: **[upload here](https://github.com/VEXN0IR/Olympus360-Database/issues/new?template=upload.yml)**
-(or **Issues > New issue > Upload to the Olympus 360 Database**),
-fill in the form and drag your file into the **Your file** box. A checker robot tests it within a few
-minutes and replies; a maintainer then adds it (label **approved**) and it's in Olympus for everyone.
+Anyone with a free GitHub account can share saves, cheats, mods and game patches. No coding needed.
+
+**Step by step**
+
+1. **Make your file** (see *What to upload* below). For a save, Olympus makes it for you.
+2. Open **[the upload form](https://github.com/VEXN0IR/Olympus360-Database/issues/new?template=upload.yml)**
+   (or **Issues > New issue > Upload to the Olympus 360 Database**).
+3. Fill it in:
+   - **What are you uploading?** Game save, Cheats, Mod files or Game patch.
+   - **Title ID**: the game's 8-character ID. In Olympus, any save of that game: **Details** shows
+     "Title ID: 5454081A". Saves exported by Olympus also start with it (`5454081A-....zip`).
+   - **Game**, **Name** (short - it's what the list on the console shows) and **Description** (one line).
+   - **Credit**: the name shown as the author (empty = your GitHub name).
+4. Drag your file into **Your file** and wait until its link appears, tick the two rules, **Create**.
+5. Within a few minutes the checker robot replies on your post:
+   - ✅ **checked**: it's fine and waits for a maintainer.
+   - ❌ **needs-fix**: the reason is in the reply. Fix the file (or the form), then **edit your post**
+     (⋯ > Edit, change anything, Update) and the checker runs again.
+6. A maintainer adds the **approved** label: the robot puts it into the database and closes your post.
+   It shows up in Olympus within about 5 minutes (GitHub caches the files).
+
+The number of your post becomes the item's number (`5454081A-12.zip`); gaps between numbers are normal.
 
 **What to upload**
 
@@ -42,6 +60,12 @@ minutes and replies; a maintainer then adds it (label **approved**) and it's in 
 
 **Rules**: your own work or shared with permission; no programs, no whole games, no game files you may
 not share; nothing harmful. Uploads that break these are removed.
+
+**Testing a game patch before you upload it** (for patch makers): build a local copy of the database with
+your item in it, then point Olympus at it without the internet:
+`python3 tools/check_upload.py local --kind patch --titleid <TITLEID> --game "<Game>" --name "<Name>" --author <you> --id 1 --add patch.zip`
+adds it to `mods/` here; copy `saves` and `mods` to `USB:\Olympus360\Database\` and turn the console's
+network off. Olympus uses the USB copy when it can't reach GitHub.
 
 ## How it works
 
