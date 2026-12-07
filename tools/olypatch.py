@@ -8,7 +8,7 @@ Online Database's upload checker (tools/olypatch.py there is a copy) and Olympus
     name=360 GTA SA+                shown in Olympus (at most 63 characters)
     game=Grand Theft Auto: San Andreas
     titleid=545400A3
-    file=default.xbe                the file in the game's folder it changes
+    file=default.xbe                the file in the game's folder it changes (1.1: or below it, data\\main.scm)
     original=<40 hex>               SHA-1 of the untouched file; Olympus refuses any other
     size=<decimal>                  its size
     about=<text>                    one line shown with the settings (optional)
@@ -50,7 +50,7 @@ def check_key(no, k, v):
     bad = {'name': 'name is longer than 63 bytes' if blen(v) > 63 else None,
            'game': 'game is longer than 63 bytes' if blen(v) > 63 else None,
            'about': 'about is longer than 199 bytes' if blen(v) > 199 else None,
-           'file': None if re.fullmatch(PLAIN + '{1,47}', v) else 'file must be a plain file name like default.xbe',
+           'file': None if blen(v) <= 47 and path_ok(v) else 'file must be a file in the game\'s folder, like default.xbe or data\\main.scm',
            'titleid': None if re.fullmatch(r'[0-9A-Fa-f]{8}', v) else 'titleid must be 8 hex digits',
            'original': None if re.fullmatch(r'[0-9A-Fa-f]{40}', v) else 'original must be the 40-digit SHA-1 of the untouched file',
            'size': None if re.fullmatch(r'[0-9]{1,10}', v) and 0 < int(v) < LIMIT_LEN else 'size must be the untouched file\'s size in bytes'}.get(k)
