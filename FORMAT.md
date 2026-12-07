@@ -93,7 +93,8 @@ autofix elfhash at 0x0 range 0x4,eof
 
 ## Game patches (patch.txt)
 
-A game patch changes one file in a game's folder - `default.xbe` for original Xbox games - and carries no
+A game patch changes one file in a game's folder - `default.xbe` for original Xbox games, or since Olympus 360
+1.1 a file in a subfolder such as `data\main.scm` - and carries no
 game data of its own: only the bytes it puts in, and a few bytes of the original at each place it changes
 (so Olympus can tell it is the right file). Olympus 360 keeps the untouched file next to the game file
 (`<file>.olympus_original`) and a list of the patches it installed (`<file>.olympus`), and rebuilds the game
@@ -108,7 +109,7 @@ olympatch=1
 name=360 GTA SA+                            at most 63 bytes - Olympus knows an installed patch by it
 game=Grand Theft Auto: San Andreas
 titleid=545400A3
-file=default.xbe                            the file in the game's folder (a plain name)
+file=default.xbe                            the file in the game's folder, or below it with \ (data\main.scm, 1.1)
 original=<40 hex>                           SHA-1 of the untouched file - Olympus refuses any other
 size=4018176                                its size in bytes
 about=One line shown in About this patch    optional, at most 199 bytes
