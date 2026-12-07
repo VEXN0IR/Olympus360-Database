@@ -1,2 +1,3 @@
 # file|kind|sha1|bytes|author|name|description (see FORMAT.md)
 54540073-29.zip|patch|223a71bb4000aa9d4328a6aa5005b60f0ebdea1f|23307|V£XNØIR|360 GTA VC+|Widescreen, PS2 colours, Modern controls, free car camera, weapon/radio wheels with a song browser, mission retry menu…
+54540073-30.zip|patch|7b64ea82b9c2ceb5e173de7708e0dddea52adb69|64059|V£XNØIR|360 GTA VC+ Checkpoints|Definitive Edition-style checkpoints in 50 Missions. Needs Olympus 1.1 and 360 GTA VC+ with the mission retry menu ON.
