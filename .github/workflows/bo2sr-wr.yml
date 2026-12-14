@@ -1,0 +1,48 @@
+# BO2-SR world records: re-reads zwr.gg's BO2 Easter egg speedrun boards once a day. When a record changed, it
+# publishes a new "BO2-SR World Records" package (pb\wr.txt for PaP Loader) and updates the database entry, so
+# Olympus 360 offers "Update" on the console. Nothing is published when no record changed.
+name: BO2-SR world records
+
+on:
+  schedule:
+    - cron: '43 10 * * *'        # once a day (UTC)
+  workflow_dispatch:              # Actions tab > BO2-SR world records > Run workflow
+
+permissions:
+  contents: write                 # commit the database entry and make the release
+
+concurrency:
+  group: bo2sr-wr
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Read zwr.gg
+        run: python3 tools/bo2sr_wr.py fetch --previous bo2sr/wr.txt --out "$RUNNER_TEMP/wr.txt" --report "$RUNNER_TEMP/report.md"
+
+      - name: Show what was read
+        run: cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Publish when a record changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if cmp -s "$RUNNER_TEMP/wr.txt" bo2sr/wr.txt && [ -f mods/415608C3/415608C3-bo2srwr.json ]; then
+            echo "No record changed - nothing to publish." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          python3 tools/bo2sr_wr.py publish --wr "$RUNNER_TEMP/wr.txt" --repo "$GITHUB_REPOSITORY" --work "$RUNNER_TEMP/bo2srwr"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add bo2sr mods
+          git commit -m "BO2-SR world records $(cat "$RUNNER_TEMP/bo2srwr/version.txt")"
+          git push
