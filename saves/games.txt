@@ -1,1 +1,5 @@
 # Olympus 360 Online Database - Game saves. One game per line: TITLEID=Game name (see FORMAT.md)
+5454081A=Bully: Scholarship Edition
+545407F2=Grand Theft Auto IV
+545408A7=Grand Theft Auto V
+5454082B=Red Dead Redemption

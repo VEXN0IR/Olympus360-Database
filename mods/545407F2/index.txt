@@ -1,0 +1,2 @@
+# file|kind|sha1|bytes|author|name|description (see FORMAT.md)
+545407F2-gta4money.zip|cheats|1f8b809937638b7d815d7bfeae9d9f9cf0b8576d|1251|V£XNØIR|Money cheats|Max money ($999,999,999) or $1,000,000; the save's checksum is fixed automatically.

@@ -1,0 +1,2 @@
+# file|kind|sha1|bytes|author|name|description (see FORMAT.md)
+545407F2-gta4story.zip|save|eaa0367e0216bdcfa65990ddb06b1de5d55e8cd8|782788|V£XNØIR|Story complete|The story finished (saved 05/05/08), $326,635. Works with the GTA IV money cheats.

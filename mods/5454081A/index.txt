@@ -1,0 +1,2 @@
+# file|kind|sha1|bytes|author|name|description (see FORMAT.md)
+5454081A-bullymastermod.json|port|ce5428d2b7aabb83fc849ed4d6c37842d8a24746|12615|V£XNØIR|Bully Master Mod 1.0|tupakka1's Bully Master Mod, ported from PS2 to the Xbox 360: new missions text, scripts, triggers and fixes.

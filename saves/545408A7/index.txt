@@ -1,0 +1,2 @@
+# file|kind|sha1|bytes|author|name|description (see FORMAT.md)
+545408A7-gta5story.zip|save|135355984e0b0e6cf00840a6dc2f08c479fe7810|606663|Seby1255|Story complete (98.8%)|"The Final Frontier (98.8%)": the story finished, almost everything done.

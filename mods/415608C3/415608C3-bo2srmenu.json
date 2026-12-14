@@ -1,0 +1,64 @@
+{
+ "olympus_port": 1,
+ "id": "bo2-e115-test-menu",
+ "version": "1.9",
+ "titleid": "415608C3",
+ "game": "Call of Duty: Black Ops II",
+ "name": "Element 115 Menu (test build)",
+ "description": "Mod menu for testing BO2 Zombies mods: god mode, no clip, weapons, teleports. Flags speedrun runs.",
+ "source": {
+  "platform": "Xbox 360",
+  "game": "Call of Duty: Black Ops II (TU18)"
+ },
+ "target": {
+  "platform": "Xbox 360",
+  "game": "Call of Duty: Black Ops II"
+ },
+ "port": {
+  "tool": "gsc-tool"
+ },
+ "credits": {
+  "original": [
+   "V£XNØIR"
+  ],
+  "port": [
+   "V£XNØIR"
+  ]
+ },
+ "save": "any",
+ "warnings": [
+  "For testing only: while it is installed, every BO2-SR speedrun run is flagged (ERR_MOD_MENU).",
+  "Works next to BO2-SR Speedrun and Solo-EE Offline (its own script file).",
+  "Menu 1.0-1.4 used maps\\mp\\_fxanim.gsc, which stops TranZit from loading. Update removes it; if you copied it by hand, delete it.",
+  "Needs PaP Loader 1.1.4 or newer (1.3.2 for VERIFIED, the signed split log, personal bests and world records), Peer Pressure sideload, Title Update 18.",
+  "Offline and System Link only: on Xbox Live it does nothing."
+ ],
+ "notes": "Element 115 Menu 1.9 (test build, patch_e115_menu) for Black Ops II Zombies on the Xbox 360 (TU18). Created by V£XNØIR.\n\nThe Element 115 mod menu, packaged so it runs next to the other BO2-SR patches. It lives in its own script (maps/mp/gametypes_zm/_scoreboard.gsc since 1.5), so it never shares a file with BO2-SR Speedrun (_clientids.gsc) or Solo-EE Offline (_zm_bot.gsc).\n\nWhat's in it:\n- Main: god mode, infinite ammo, no target, points, all perks, fly mode, NO CLIP (UFO: left stick moves, sprint = fast, jump/crouch = up/down), third person\n- Every gun on the map, teleports, visions, players, game settings and map mods\n\nOpen it with Aim + Knife. Scroll with LT/RT, select with X, go back with Knife.\n\nFOR TESTING ONLY: with the menu installed, every BO2-SR speedrun run is flagged:\n- ERR_MOD_MENU (the speedrun patch sees the menu)\n- ERR_EXTRA_GSC (PaP Loader counts it as another script)\n\nThe menu's own solo Easter egg helper stays off while Solo-EE Offline is installed.\n\n1.2:\n- The text shows: 1.1 drew up to 50 pieces per theme, more than the game sends one player, so the words were dropped. Every theme is now 18 pieces, and the text is made first.\n- Smaller (about a sixth of the old size) and on the left edge of the screen, above the perks.\n- Each map's theme takes details from the original designs: TranZit's burning bus sign, Die Rise's red gate and lantern, Buried's wooden sign and shovel, Nuketown's neon sign with the radiation badge, Origins' rune stone, Mob of the Dead's chains and blue neon cage.\n- Toggles show ON / OFF after the name.\n\n1.3:\n- TranZit Green Run: the menu's own solo Easter egg helper is gone (the Solo-EE Offline patch does those steps, and the helper was already off whenever Solo-EE was installed). The file is 57 KB instead of 73 KB, with about 215 fewer strings. The Mob of the Dead helper bot and Die Rise's BUILD NAV TABLE stay.\n- Use it with PaP Loader 1.1.4, which keeps all three BO2-SR scripts in one 128 KB block (1.1.3 took 256 KB with the menu).\n\n1.4:\n- TranZit: with only the menu installed, every TranZit mode (Green Run, Town, Farm, Bus Depot) stuck on \"Waiting for other players\"; every other map loaded. 1.4 does nothing while a map loads: setup waits until the players have control.\n- The built-in table of 80 weapon names is gone (183 strings). The weapon pages now read the map's own weapon lists when you open them, so labels come from the weapon names (AN94, TYPE95, RAY GUN). \"Assault rifles\" is now \"Rifles\".\n- If TranZit still sticks, the TranZit test kit pins down why.\n\n1.5:\n- TranZit loads: the menu moved to maps/mp/gametypes_zm/_scoreboard.gsc. The TranZit test kit showed every TranZit mode gets stuck whenever maps/mp/_fxanim.gsc is replaced, even by the game's own two lines, so the menu had to leave that file.\n- If you installed an earlier menu by hand, delete PaPLoader\\scripts\\maps\\mp\\_fxanim.gsc. (Updating in Olympus 360 removes it.)\n\n1.6:\n- Reorganized: every page has 10 rows or fewer, with sub-pages for movement, points, perks, places, rounds, zombies, map tools, theme and position.\n- God Mode also covers the death barriers (out of bounds, kill brushes) and anything that turns invulnerability off.\n- No Clip moves with buttons: hold RB forward, LB back, A up, B down, click L3 for fast.\n- Perks page: give every perk, or one perk per machine on the map.\n\n1.7:\n- Credits: the plain-ASCII name (GITHUB: VEXN0IR) under \"MADE BY V£XNØIR\", so the name reads right even if the console font can't draw £ or Ø.\n\n1.9:\n- Fly is the old Fly again: hold A to fly where you look.\n- No Clip: hold A to go where you look, through walls (look up/down to climb or drop), hold LT as well for fast, let go to hover. Only buttons the console has already run for this menu; 1.8's left-stick version didn't move at all on the console.\n- Turn On Power is always on the Game Settings page: Die Rise and Buried throw their switch; TranZit throws the built switch (or places and throws it if it isn't built yet); other maps say there's no switch.\n\n1.8 (did not work on the console):\n- No Clip works: the left stick goes where you look, through walls (A up, B down, L3 fast). It no longer rides a mover, which locked you in place on the console.\n- Fly is real flight now: same controls, but walls stop you.\n",
+ "root": "paploader",
+ "requires": {
+  "title_update": 18
+ },
+ "downloads": [
+  {
+   "id": "main",
+   "url": "https://github.com/VEXN0IR/Olympus360-Database/releases/download/bo2-sr-2.4/bo2-e115-test-menu-1.9.zip",
+   "size": 57840,
+   "sha256": "9373aade3f7dde1dffa521cb0a71477928de9563fa36e51423a4567655f30d39",
+   "type": "zip"
+  }
+ ],
+ "files": [
+  {
+   "path": "scripts/maps/mp/gametypes_zm/_scoreboard.gsc",
+   "mode": "replace",
+   "to": {
+    "size": 57654,
+    "sha256": "18f54f5d2fe3747dbf3ad446ff36ff9d5643d30e94ac58d4b06d884ace8e7c7b"
+   },
+   "data": {
+    "download": "main",
+    "member": "scripts/maps/mp/gametypes_zm/_scoreboard.gsc"
+   }
+  }
+ ]
+}

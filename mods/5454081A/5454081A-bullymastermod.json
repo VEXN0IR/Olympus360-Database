@@ -1,0 +1,190 @@
+{
+ "olympus_port": 1,
+ "id": "bully-master-mod",
+ "version": "1.0",
+ "titleid": "5454081A",
+ "game": "Bully: Scholarship Edition",
+ "name": "Bully Master Mod",
+ "description": "tupakka1's Bully Master Mod, ported from PS2 to the Xbox 360: new missions text, scripts, triggers and fixes.",
+ "source": {
+  "platform": "PS2",
+  "game": "Bully (PS2)"
+ },
+ "target": {
+  "platform": "Xbox 360",
+  "game": "Bully: Scholarship Edition"
+ },
+ "port": {
+  "tool": "BullyPort360",
+  "version": "0.2.1"
+ },
+ "credits": {
+  "original": [
+   "tupakka1"
+  ],
+  "port": [
+   "V£XNØIR"
+  ]
+ },
+ "save": "outside-mission",
+ "warnings": [
+  "Start a new game, or load a save made outside a mission.",
+  "Ported with permission from tupakka1 (the mod's only author). Report port bugs to V£XNØIR, not to him."
+ ],
+ "notes": "BullyPort360 0.2.1 - 2026-11-07 00:45\n360:  C:\\Users\\games\\Downloads\\Bully\nPS2:  C:\\Users\\games\\Downloads\\Bully (USA)\n\n################ C:\\Users\\games\\Downloads\\mods\\Bully Master Mod PS2\n\n== Act\\Act.img  (469 entries, made for: PS2, 460 unchanged)\n   written: 9 changed, 0 new\n\n== Config\\Text\\American.img  (218 entries, made for: PS2, 175 unchanged)\n   CHAPT3TRANS.bin            text: 1 new, 0 edited\n   3_06.bin                   text: 2 new, 0 edited\n   3_05.bin                   text: 4 new, 0 edited\n   1_03.bin                   text: 1 new, 1 edited\n   1_11X2.bin                 text: 2 new, 0 edited\n   1_S01.bin                  text: 3 new, 1 edited\n   2_04.bin                   text: 0 new, 1 edited\n   2_05.bin                   text: 1 new, 0 edited\n   2_07.bin                   text: 0 new, 2 edited\n   4_B2.bin                   text: 0 new, 1 edited\n   6_01.bin                   text: 0 new, 1 edited\n   5_09.bin                   text: 0 new, 6 edited\n   3_S03.bin                  text: 0 new, 3 edited\n   3_S10.bin                  text: 1 new, 1 edited\n   CHAPT1TRANS.bin            text: 1 new, 1 edited\n   2_G2.bin                   text: 2 new, 0 edited\n   5_02.bin                   text: 0 new, 2 edited\n   1_08.bin                   text: 0 new, 3 edited\n   4_S12.bin                  text: 0 new, 6 edited\n   4_B1.bin                   text: 1 new, 1 edited\n   4_01.bin                   text: 0 new, 4 edited\n   MGSOCPEN.bin               text: 0 new, 5 edited\n   3_R09.bin                  text: 0 new, 1 edited\n   4_03.bin                   text: 0 new, 2 edited\n   4_05.bin                   text: 0 new, 1 edited\n   1_11X1.bin                 text: 0 new, 1 edited\n   3_01.bin                   text: 0 new, 10 edited\n   DODGEBALLGAME.bin          text: 0 new, 2 edited\n   2_06.bin                   text: 0 new, 12 edited\n   1_11XP.bin                 text: 0 new, 21 edited\n   5_06.bin                   text: 0 new, 2 edited\n   2_S06.bin                  text: 2 new, 1 edited\n   1_04.bin                   text: 3 new, 9 edited\n   3_02.bin                   text: 4 new, 0 edited\n   CHAPT5TRANS.bin            text: 0 new, 1 edited\n   1_06_01.bin                text: 28 new, 0 edited\n   WRESTLING1.bin             text: 16 new, 1 edited\n   1_02.bin                   text: 11 new, 2 edited\n   1_02B.bin                  text: 8 new, 5 edited\n   MGHACKY.bin                text: 0 new, 5 edited\n   3_08.bin                   text: 3 new, 0 edited\n   GENERAL.bin                text: 6 new, 130 edited\n   2_02.bin                   text: 1 new, 1 edited\n   written: 43 changed, 0 new\n\n== DAT\\Trigger.img  (349 entries, made for: PS2, 331 unchanged)\n   written: 18 changed, 0 new\n\n== Scripts\\Scripts.img  (278 entries, made for: PS2, 157 unchanged)\n   1_01.lur                   model IDs renumbered for SE: 1\n   1_02A.lur                  model IDs renumbered for SE: 1\n   1_03.lur                   model IDs renumbered for SE: 16\n   1_07.lur                   model IDs renumbered for SE: 13\n   1_11x1.lur                 model IDs renumbered for SE: 6\n   1_E01.lur                  1 unchanged function(s) taken from the 360 version\n   1_E01.lur                  model IDs renumbered for SE: 2\n   2_04.lur                   model IDs renumbered for SE: 15\n   2_G2.lur                   model IDs renumbered for SE: 26\n   2_R03.lur                  model IDs renumbered for SE: 12\n   3_03.lur                   model IDs renumbered for SE: 7\n   3_06.lur                   model IDs renumbered for SE: 7\n   3_G3.lur                   model IDs renumbered for SE: 5\n   3_S10.lur                  model IDs renumbered for SE: 28\n   4_03.lur                   model IDs renumbered for SE: 16\n   4_05.lur                   model IDs renumbered for SE: 23\n   5_01.lur                   model IDs renumbered for SE: 16\n   5_07a.lur                  model IDs renumbered for SE: 28\n   6_02.lur                   model IDs renumbered for SE: 12\n   ambientdealer.lur          model IDs renumbered for SE: 27\n   BikeRace_util.lur          model IDs renumbered for SE: 3\n   LawnMowing.lur             model IDs renumbered for SE: 3\n   MGSocPen.lur               model IDs renumbered for SE: 6\n   Observatory.lur            model IDs renumbered for SE: 4\n   5_B.lur                    model IDs renumbered for SE: 28\n   ChemPlant.lur              model IDs renumbered for SE: 30\n   5_G5.lur                   model IDs renumbered for SE: 12\n   1_09.lur                   2 unchanged function(s) taken from the 360 version\n   1_09.lur                   model IDs renumbered for SE: 5\n   1_11x2.lur                 6 unchanged function(s) taken from the 360 version\n   1_11x2.lur                 model IDs renumbered for SE: 5\n   5_06.lur                   model IDs renumbered for SE: 4\n   4_B2.lur                   4 unchanged function(s) taken from the 360 version\n   4_B2.lur                   model IDs renumbered for SE: 11\n   4_06.lur                   model IDs renumbered for SE: 24\n   SaveZones.lur              model IDs renumbered for SE: 11\n   2_05.lur                   2 unchanged function(s) taken from the 360 version\n   2_05.lur                   model IDs renumbered for SE: 14\n   2_08.lur                   model IDs renumbered for SE: 17\n   6_03.lur                   model IDs renumbered for SE: 26\n   2_07.lur                   model IDs renumbered for SE: 8\n   2_S06.lur                  model IDs renumbered for SE: 20\n   3_S03.lur                  model IDs renumbered for SE: 8\n   1_S01.lur                  model IDs renumbered for SE: 35\n   3_S11.lur                  model IDs renumbered for SE: 5\n   3_08_Dummy.lur             model IDs renumbered for SE: 5\n   1_04.lur                   model IDs renumbered for SE: 9\n   5_04.lur                   model IDs renumbered for SE: 19\n   3_02.lur                   model IDs renumbered for SE: 42\n   DodgeballGame.lur          model IDs renumbered for SE: 10\n   halloweenpopulation.lur    model IDs renumbered for SE: 1\n   2_01.lur                   model IDs renumbered for SE: 26\n   4_S12.lur                  model IDs renumbered for SE: 36\n   1_05.lur                   1 unchanged function(s) taken from the 360 version\n   1_05.lur                   model IDs renumbered for SE: 20\n   2_S04.lur                  model IDs renumbered for SE: 20\n   alliesz.lur                model IDs renumbered for SE: 7\n   ArtRoom.lur                model IDs renumbered for SE: 3\n   Auditorium.lur             model IDs renumbered for SE: 3\n   Bio_Lab.lur                model IDs renumbered for SE: 3\n   Chem_Lab.lur               model IDs renumbered for SE: 8\n   Warehouse.lur              model IDs renumbered for SE: 16\n   AutoShop.lur               model IDs renumbered for SE: 28\n   1_02B.lur                  model IDs renumbered for SE: 21\n   2_B.lur                    model IDs renumbered for SE: 1\n   Tenements.lur              model IDs renumbered for SE: 2\n   Classroom.lur              model IDs renumbered for SE: 3\n   PrepHouse.lur              model IDs renumbered for SE: 4\n   MGHacky.lur                model IDs renumbered for SE: 1\n   FreakShow.lur              model IDs renumbered for SE: 4\n   GymAndPool.lur             model IDs renumbered for SE: 5\n   Library.lur                model IDs renumbered for SE: 7\n   Boxing.lur                 2 unchanged function(s) taken from the 360 version\n   Boxing.lur                 model IDs renumbered for SE: 5\n   SStores.lur                model IDs renumbered for SE: 162\n   1_11xp.lur                 model IDs renumbered for SE: 37\n   2_S05.lur                  model IDs renumbered for SE: 25\n   3_04.lur                   model IDs renumbered for SE: 31\n   StyleStores.lur            model IDs renumbered for SE: 2\n   1_10.lur                   model IDs renumbered for SE: 12\n   STimeCycle.lur             model IDs renumbered f",
+ "downloads": [
+  {
+   "id": "main",
+   "url": "https://github.com/VEXN0IR/Olympus360-Database/releases/download/bully-master-mod-1.0/bully-master-mod-1.0.zip",
+   "size": 2073120,
+   "sha256": "fda941427aaa40da1c3df8815655886024c10ba72fa2a843e325aa7e073b0e00",
+   "type": "zip"
+  }
+ ],
+ "files": [
+  {
+   "path": "Act/Act.dir",
+   "mode": "delta",
+   "from": {
+    "size": 15328,
+    "sha256": "53eabac0a9363d072c5024aa1c199eb96b4b14fb1898c2756fca4c303622f017"
+   },
+   "to": {
+    "size": 15328,
+    "sha256": "20ffac62d2b4c9d18b734b21be92b9cc3fe5156b6aa0596fd7119de76d6ca104"
+   },
+   "data": {
+    "download": "main",
+    "member": "Act/Act.dir.vcdiff"
+   }
+  },
+  {
+   "path": "Act/Act.img",
+   "mode": "delta",
+   "from": {
+    "size": 2461696,
+    "sha256": "691d229309a2afe0a165834e894f9d37c83cdc8982b96a356161aabc25a9e027"
+   },
+   "to": {
+    "size": 2486272,
+    "sha256": "503f9d28c10d35b575518e99e2389050862ef5861bbada63aa182f512b28b0d9"
+   },
+   "data": {
+    "download": "main",
+    "member": "Act/Act.img.vcdiff"
+   }
+  },
+  {
+   "path": "Config/dat/object.dat",
+   "mode": "delta",
+   "from": {
+    "size": 45017,
+    "sha256": "119217b3fac7abd210b84d56790a52d727fe606cbb0e2e7d95ccd72fc201a2c3"
+   },
+   "to": {
+    "size": 45014,
+    "sha256": "c868fcf5d32cc34e87a0450d151f11499a5af246fabececc1587b1b7afe2fa8b"
+   },
+   "data": {
+    "download": "main",
+    "member": "Config/dat/object.dat.vcdiff"
+   }
+  },
+  {
+   "path": "Config/Text/American.dir",
+   "mode": "delta",
+   "from": {
+    "size": 8192,
+    "sha256": "0353a62424387fe45c8a1f6fe65089ddfbfa53682d4bfdfc149ecd4e3ff40acf"
+   },
+   "to": {
+    "size": 8192,
+    "sha256": "da73773fed5be00264a9e19db9f9b6d0999631ca6967f91b7bb6ddb12d00ee46"
+   },
+   "data": {
+    "download": "main",
+    "member": "Config/Text/American.dir.vcdiff"
+   }
+  },
+  {
+   "path": "Config/Text/American.img",
+   "mode": "delta",
+   "from": {
+    "size": 860160,
+    "sha256": "5793b8dac0433c3cdc6f5376b4f7476536328e83b969307de31997d18a74a08a"
+   },
+   "to": {
+    "size": 872448,
+    "sha256": "197a267377872717af486b42cbe7c55086e205aae4ea654833aa48914dddcaf5"
+   },
+   "data": {
+    "download": "main",
+    "member": "Config/Text/American.img.vcdiff"
+   }
+  },
+  {
+   "path": "DAT/Trigger.dir",
+   "mode": "delta",
+   "from": {
+    "size": 13120,
+    "sha256": "43f0eb1240685e22c5cdbd88d0b288a84dbd1666d54670d95467f1de22064a48"
+   },
+   "to": {
+    "size": 13120,
+    "sha256": "a335013cd2084d41e963237a6e11bd5634b1cf904fc2cfbe92f4f80eddf98f7b"
+   },
+   "data": {
+    "download": "main",
+    "member": "DAT/Trigger.dir.vcdiff"
+   }
+  },
+  {
+   "path": "DAT/Trigger.img",
+   "mode": "delta",
+   "from": {
+    "size": 7766016,
+    "sha256": "bafcbf12938f3b81ffa147c659c454365fd8aa9c4d8819468fcfaaecda9520d7"
+   },
+   "to": {
+    "size": 7774208,
+    "sha256": "0692faf0661d7868e445a73f55eee6155978fb5df8489e4f864e47178a80f409"
+   },
+   "data": {
+    "download": "main",
+    "member": "DAT/Trigger.img.vcdiff"
+   }
+  },
+  {
+   "path": "Scripts/Scripts.dir",
+   "mode": "delta",
+   "from": {
+    "size": 16896,
+    "sha256": "26da9e022229568550b115ca1036ec71223d2621ea159bd688593d48928cd20d"
+   },
+   "to": {
+    "size": 17120,
+    "sha256": "72f051058340fa3fe045d40d137a48db3d0c4465c5656d28ba801669a2326b89"
+   },
+   "data": {
+    "download": "main",
+    "member": "Scripts/Scripts.dir.vcdiff"
+   }
+  },
+  {
+   "path": "Scripts/Scripts.img",
+   "mode": "delta",
+   "from": {
+    "size": 5281792,
+    "sha256": "63ad2e3cd140e2cb27c78f00ff7f1dcd65c8292cafc3035abf4262a15adf634b"
+   },
+   "to": {
+    "size": 6207488,
+    "sha256": "e7919e166f6bef1b2ee7ba863bd49fc1d01294dfec08aa3e7b2ef72fd7385493"
+   },
+   "data": {
+    "download": "main",
+    "member": "Scripts/Scripts.img.vcdiff"
+   }
+  }
+ ]
+}

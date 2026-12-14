@@ -1,0 +1,6 @@
+# file|kind|sha1|bytes|author|name|description (see FORMAT.md)
+5454082B-rdrstart0.zip|save|bbe7eb048a24258b7c28cfa78a9e64ea35b853c9|135673|HXP|Starter: all unlocked (A Tempest Looms)|Start of the game with all outfits, guns and horses, challenges rank 10, houses bought, about $1M.
+5454082B-rdrstart1.zip|save|43a76d86ea330b308c0bb5ac46f93d03cfd5d833|135651|HXP|Starter: all unlocked (A Tempest Looms) #2|Second copy of the starter save, a few minutes later in the same mission.
+5454082B-rdrstart2.zip|save|c20814182068c1a21c0394304d7d22b5d262c196|135650|HXP|Starter: New Friends, Old Problems|The modded starter, a little further into the story (New Friends, Old Problems).
+5454082B-rdrstart3.zip|save|c0327f2c7b7eb573c6b161fdd883194a86584b29|135642|HXP|Starter: This Is Armadillo, USA|The modded starter after the first three missions (This Is Armadillo, USA).
+5454082B-rdroptions.zip|save|06c123b819e406091db37755b66c16569cf7c1af|61923|HXP|Game options: all cheats unlocked|Options save with every cheat unlocked and the single-player Golden Guns on.

@@ -1,0 +1,2 @@
+# file|kind|sha1|bytes|author|name|description (see FORMAT.md)
+5454081A-bully100.zip|save|db7566175cd19a8f73edc5d6ff1ed778c1c00cc7|82436|V£XNØIR|100% complete (Endless Summer)|100.00%, 30:04:37 played. Copy to USB, then USB Saves > Copy to an HDD profile (picks the slot and the save list).
