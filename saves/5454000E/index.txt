@@ -1,0 +1,2 @@
+# file|kind|sha1|bytes|author|name|description (see FORMAT.md)
+5454000E-gta3exchange.zip|xbox1save|dbb14ad4ebff6c554738131b31f77baf7ecf1951|217249|GTA III saves pack|Story complete ('The Exchange')|Original Xbox save after the last mission, The Exchange. Only for GTA III title ID 5454000E.

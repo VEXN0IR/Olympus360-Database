@@ -1,0 +1,3 @@
+# file|kind|sha1|bytes|author|name|description (see FORMAT.md)
+54540073-vc100a.zip|xbox1save|bf9f058f621864b94827f826048ee6b006f45f37|217288|GTA VC 100% save pack|100% - slot 1 (Keep your Friends Close)|100% save. Needs 360 GTA VC+ 3.1 with Saves from other releases ON.
+54540073-vc100b.zip|xbox1save|6450478f6c83869f53cdd879c79c32bd11d6d861|217309|GTA VC 100% save pack|100% - slot 2 (Keep your Friends Close)|Second 100% save from the pack. Needs 360 GTA VC+ 3.1 with Saves from other releases ON.

@@ -1,0 +1,4 @@
+# file|kind|sha1|bytes|author|name|description (see FORMAT.md)
+545400A3-saeotl1.zip|xbox1save|de3cf18ba27299a7a561560dcb30a86dc08aafa8|232542|San Andreas Saves V3 pack|End of the Line - slot 1|After the last mission. Needs 360 GTA SA+ 1.1 with Saves from other releases ON.
+545400A3-saeotl2.zip|xbox1save|b526a52b588ddba59cdf3190999e3b8b8a72d26c|232542|San Andreas Saves V3 pack|End of the Line - slot 2|After the last mission. Needs 360 GTA SA+ 1.1 with Saves from other releases ON.
+545400A3-saeotl8.zip|xbox1save|c7210f7ab33d487d5d40b12fc1690805b63a3fa0|232542|San Andreas Saves V3 pack|End of the Line - slot 8|After the last mission. Needs 360 GTA SA+ 1.1 with Saves from other releases ON.
