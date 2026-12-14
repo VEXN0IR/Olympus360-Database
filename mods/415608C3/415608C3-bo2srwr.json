@@ -1,0 +1,58 @@
+{
+ "olympus_port": 1,
+ "id": "bo2-sr-world-records",
+ "version": "2026.12.14",
+ "titleid": "415608C3",
+ "game": "Call of Duty: Black Ops II",
+ "name": "BO2-SR World Records",
+ "description": "zwr.gg BO2 Easter egg speedrun world records for the BO2-SR speedrun HUD. Updated daily.",
+ "source": {
+  "platform": "zwr.gg"
+ },
+ "target": {
+  "platform": "Xbox 360",
+  "game": "Call of Duty: Black Ops II"
+ },
+ "port": {
+  "tool": "bo2sr_wr.py"
+ },
+ "credits": {
+  "original": [
+   "zwr.gg record holders"
+  ],
+  "port": [
+   "V£XNØIR"
+  ]
+ },
+ "links": {
+  "original": "https://zwr.gg/leaderboards/bo2/ee-speedrun/"
+ },
+ "save": "any",
+ "warnings": [
+  "Needs BO2-SR Speedrun 2.0 and PaP Loader 1.3.1 or newer. Only a text file: pb\\wr.txt in PaP Loader's folder."
+ ],
+ "root": "paploader",
+ "downloads": [
+  {
+   "id": "main",
+   "url": "https://github.com/VEXN0IR/Olympus360-Database/releases/download/bo2sr-wr-2026.12.14/bo2-sr-world-records-2026.12.14.zip",
+   "size": 3855,
+   "sha256": "822301144f5e12443e3d0b0b134cacadafdd609b7349e51e189005c054e64fc0",
+   "type": "zip"
+  }
+ ],
+ "files": [
+  {
+   "path": "pb/wr.txt",
+   "mode": "replace",
+   "to": {
+    "size": 3739,
+    "sha256": "f70e51e6f96b0710bf6221fa124ddb8104f597be8c7219febf258b62cf319485"
+   },
+   "data": {
+    "download": "main",
+    "member": "pb/wr.txt"
+   }
+  }
+ ]
+}
