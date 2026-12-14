@@ -1,5 +1,5 @@
 name: Upload to the Olympus 360 Database
-description: Share a game save, cheats (.savepatch), mod files or a game patch with every Olympus 360 user.
+description: Share a game save, cheats (.savepatch), mod files, a game patch or a ported mod with every Olympus 360 user.
 title: "[Upload] "
 labels: ["upload"]
 body:
@@ -15,9 +15,11 @@ body:
       label: What are you uploading?
       options:
         - Game save
+        - Original Xbox save (UDATA folder)
         - Cheats (.savepatch)
         - Mod files
         - Game patch (patch.txt)
+        - Ported mod (manifest.json)
     validations:
       required: true
   - type: input
@@ -57,9 +59,15 @@ body:
     id: file
     attributes:
       label: Your file
-      description: Drag your .zip (or .savepatch) into this box and wait until the link appears. A game patch is a .zip with patch.txt and its data files.
-    validations:
-      required: true
+      description: Drag your .zip (or .savepatch) into this box and wait until the link appears. A game patch is a .zip with patch.txt and its data files. Ported mods use the box below instead.
+  - type: textarea
+    id: manifest
+    attributes:
+      label: Ported mod manifest
+      description: >-
+        Ported mods only - paste your manifest.json here (tools/olyport.py make writes it). The mod's data stays on
+        GitHub Releases (the addresses in the manifest); the checker downloads it and checks every file. See FORMAT.md, Ported mods.
+      render: json
   - type: checkboxes
     id: rules
     attributes:
@@ -68,4 +76,6 @@ body:
         - label: This is my own work, or I have permission to share it.
           required: true
         - label: No programs (.xex, .xbe, .exe ...), no whole games, no game files I may not share.
+          required: true
+        - label: Everyone whose work is in it is credited (for a ported mod, the original mod's author in credits.original).
           required: true
