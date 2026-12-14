@@ -39,7 +39,7 @@ file|kind|sha1|bytes|author|name|description
 | field | |
 |---|---|
 | file | the item's zip in the same folder; `[0-9A-F]{8}-[0-9A-Za-z]+.zip` (a ported mod: `.json`) |
-| kind | `save` (only in `saves/`), `cheats`, `files`, `patch` or `port` (only in `mods/`) |
+| kind | `save`, `xbox1save` (only in `saves/`), `cheats`, `files`, `patch`, `port` or `loader` (only in `mods/`) |
 | sha1 | SHA-1 of the zip (or manifest), 40 hex digits - Olympus refuses a download that doesn't match |
 | bytes | size of the zip (or manifest) |
 | author, name | at most 39 / 63 characters, no `|` |
@@ -277,3 +277,27 @@ new upload with the same `id` replaces the older version in the database.
    power, Olympus finishes the job the next time it starts - putting every original back. (A drive that can't move
    files between folders keeps the new file and the original beside the game's own: `<file>.olybak`.)
 5. **Remove** moves each original back and deletes files the mod added.
+
+## PaP Loader (kind `loader`, Olympus 360 1.5.1)
+
+The only item that carries programs, and only when V£XNØIR signed it. One per game (Black Ops II, `415608C3`); a newer
+one replaces the older entry.
+
+```
+olympus.txt        the usual manifest, kind=loader, file=loader.txt
+loader.txt         kind=paploader / name=PaP Loader / version=1.4.0 / title=415608C3, then one line per file:
+                   file=<role>|<name>|<bytes>|<sha256>     roles: pp, ppini, dl, ini
+loader.sig         hex RSA-2048 PKCS#1 v1.5 SHA-256 signature over loader.txt, made with V£XNØIR's private key
+PaPLoader.xex      pp: the Peer Pressure build (Hdd1:\PeerPressure\SideLoading)
+415608c3.ini       ppini: Peer Pressure's sideload config for Black Ops II
+PaPLoader_DL.xex   dl: the Dash Launch plugin build (RGH/JTAG, BadUpdate with XeUnshackle)
+PaPLoader.ini      ini: default settings (only written if the player has none)
+```
+
+- The checker (`olydb.loader_bundle`) verifies the signature against `tools/program_key.txt` (the public half) and every
+  file's size and SHA-256; anything else is refused. Olympus 1.5.1 has the same public key built in and checks it all again.
+- Olympus installs it for Peer Pressure (when `Hdd1:\PeerPressure` exists) or as a Dash Launch plugin: the file goes to
+  `Hdd1:\PaPLoader\PaPLoader_DL.xex` and `pluginN = Hdd:\PaPLoader\PaPLoader_DL.xex` goes into each `launch.ini` it
+  finds (HDD and USB roots), each backed up to `Hdd1:\Olympus360\Backups\launch.ini` first. Remove undoes it.
+- Make one with `sign_loader.py` (V£XNØIR's private tool) and add it with a batch line:
+  `loader | 415608C3 | Call of Duty: Black Ops II | PaP Loader | V£XNØIR | <description> | <the bundle zip> | paploader`

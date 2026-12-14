@@ -2,10 +2,10 @@
 
 Created by V£XNØIR. The formats are described in FORMAT.md. Everything here must agree with Olympus'
 own readers (src/oly_db.c, src/oly_zip.c, src/oly_patch.c, src/oly_stfs.c)."""
-import hashlib, io, re, struct, zipfile
+import hashlib, hmac, io, os, re, struct, zipfile
 
 KINDS = {'save': 'saves', 'xbox1save': 'saves', 'cheats': 'mods', 'files': 'mods', 'patch': 'mods',
-         'port': 'mods'}                                                   # kind -> part of the database
+         'port': 'mods', 'loader': 'mods'}                                 # kind -> part of the database
 XBOX1_TITLE_FILES = ('TitleMeta.xbx', 'TitleImage.xbx', 'SaveImage.xbx')
 XBOX1_MAX = 8 << 20            # an original Xbox save, unpacked
 PROGRAMS = ('.xex', '.xbe', '.exe', '.dll', '.com', '.bat', '.cmd', '.ps1', '.sh', '.scr', '.msi', '.lnk')
@@ -299,3 +299,83 @@ def xbox1_save(files, tid):
         raise Refused('TitleMeta.xbx has no TitleName= line.')
     order = [f for f in XBOX1_TITLE_FILES if f in dict(out)] + sorted(p for p, _ in out if '/' in p)
     return folder, name, [(p, dict(out)[p]) for p in order]
+
+
+# ------------------------------------------------------------------ 1.5.1: signed PaP Loader bundles (kind "loader")
+# The one place the database carries programs: a bundle is only accepted when its loader.txt is signed with
+# V£XNØIR's program-signing key (RSA-2048, PKCS#1 v1.5, SHA-256). The public half is tools/program_key.txt, the
+# same key Olympus 360 1.5.1+ has built in; the private half never leaves his PC. Every file the bundle carries must
+# be listed in loader.txt with its size and SHA-256.
+PROGRAM_KEY = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'program_key.txt')
+DI_SHA256 = bytes.fromhex('3031300d060960864801650304020105000420')
+LOADER_ROLES = {'pp': 'PaPLoader.xex', 'ppini': '415608c3.ini', 'dl': 'PaPLoader_DL.xex', 'ini': 'PaPLoader.ini'}
+LOADER_TITLE = '415608C3'
+
+def program_key():
+    k = {}
+    for line in open(PROGRAM_KEY, encoding='utf-8-sig'):
+        line = line.strip()
+        if '=' in line and not line.startswith('#'):
+            a, b = line.split('=', 1)
+            k[a.strip()] = int(b.strip(), 16 if a.strip() == 'n' else 10)
+    return k['n'], k['e']
+
+def rsa_sha256_ok(msg, sig):
+    n, e = program_key()
+    kl = (n.bit_length() + 7) // 8
+    if len(sig) != kl:
+        return False
+    m = pow(int.from_bytes(sig, 'big'), e, n).to_bytes(kl, 'big')
+    t = DI_SHA256 + hashlib.sha256(msg).digest()
+    return hmac.compare_digest(m, b'\x00\x01' + b'\xff' * (kl - len(t) - 3) + b'\x00' + t)
+
+def loader_bundle(files, tid):
+    """(version, [(name, bytes)]) of a signed PaP Loader bundle - the bundle's own files, or one zip holding them"""
+    files = [(n.split('/')[-1], b) for n, b in files]
+    if len(files) == 1 and files[0][0].lower().endswith('.zip'):
+        files = [(n.split('/')[-1], b) for n, b in unpack(files[0][1])]
+    fd = dict(files)
+    if len(fd) != len(files):
+        raise Refused('The bundle has two files with the same name.')
+    txt, sig = fd.get('loader.txt'), fd.get('loader.sig')
+    if txt is None or sig is None:
+        raise Refused('A PaP Loader bundle needs loader.txt and loader.sig (made by V£XNØIR\'s sign_loader.py).')
+    try:
+        sigb = bytes.fromhex(sig.decode('ascii').strip())
+    except (UnicodeDecodeError, ValueError):
+        raise Refused('loader.sig isn\'t a hex signature.')
+    if not rsa_sha256_ok(txt, sigb):
+        raise Refused('loader.sig doesn\'t check against V£XNØIR\'s program-signing key: only bundles he signed can '
+                      'go in the database (they install a program on people\'s consoles).')
+    fields, listed = {}, []
+    for line in txt.decode('utf-8', 'replace').splitlines():
+        if '=' not in line:
+            continue
+        k, v = line.split('=', 1)
+        if k == 'file':
+            p = v.split('|')
+            if len(p) != 4 or not re.fullmatch(r'\d{1,9}', p[2]) or not re.fullmatch(r'[0-9a-f]{64}', p[3]):
+                raise Refused('loader.txt: bad file line "%s".' % line[:80])
+            listed.append((p[0], p[1], int(p[2]), p[3]))
+        else:
+            fields[k] = v
+    if fields.get('kind') != 'paploader':
+        raise Refused('loader.txt: kind must be paploader.')
+    if fields.get('title', '').upper() != tid or tid != LOADER_TITLE:
+        raise Refused('A PaP Loader bundle belongs to Call of Duty: Black Ops II (415608C3).')
+    if not re.fullmatch(r'\d{1,2}\.\d{1,2}\.\d{1,3}', fields.get('version', '')):
+        raise Refused('loader.txt: the version must look like 1.4.0.')
+    if sorted((r, n) for r, n, _, _ in listed) != sorted(LOADER_ROLES.items()):
+        raise Refused('loader.txt must list exactly: %s.' % ', '.join('%s=%s' % kv for kv in sorted(LOADER_ROLES.items())))
+    out = [('loader.txt', txt), ('loader.sig', sig)]
+    for role, name, size, sha in listed:
+        b = fd.get(name)
+        if b is None:
+            raise Refused('%s is listed in loader.txt but isn\'t in the bundle.' % name)
+        if len(b) != size or hashlib.sha256(b).hexdigest() != sha:
+            raise Refused('%s doesn\'t match the size / SHA-256 that the signed loader.txt lists.' % name)
+        out.append((name, b))
+    extra = sorted(set(fd) - {n for n, _ in out})
+    if extra:
+        raise Refused('Files in the bundle that loader.txt doesn\'t list: %s.' % ', '.join(extra[:5]))
+    return fields['version'], out

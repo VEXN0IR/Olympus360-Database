@@ -85,7 +85,7 @@ def read_batch(zbytes):
                           'and an optional item id - found %d.' % (no, len(p)))
         kind = p[0].lower()
         if kind not in olydb.KINDS:
-            raise Refused('batch.txt line %d: unknown kind "%s" (save, xbox1save, cheats, files, patch, port).' % (no, p[0]))
+            raise Refused('batch.txt line %d: unknown kind "%s" (save, xbox1save, cheats, files, patch, port, loader).' % (no, p[0]))
         item_id = p[7] if len(p) == 8 and p[7] else 'b%s%02d' % (today, len(items) + 1)
         if not re.fullmatch(r'[0-9A-Za-z]{1,20}', item_id):
             raise Refused('batch.txt line %d: the item id may only use letters and digits (up to 20).' % no)

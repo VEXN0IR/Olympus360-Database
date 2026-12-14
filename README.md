@@ -136,6 +136,7 @@ For a content update (several saves, cheats and ported mods together) there's no
    - kinds: `save` (a CON save package), `xbox1save` (an original Xbox save folder), `cheats` (a `.savepatch`),
      `files` (a folder of mod files), `patch` (a folder with `patch.txt`), `port` (a folder with `manifest.json`
      and the release files it downloads - name, credit and description then come from the manifest).
+     `loader` (a PaP Loader bundle zip signed by V£XNØIR - only his signed bundles pass; see FORMAT.md).
    - Lines starting with `#` are notes. The item id (letters and digits) names the file in the database; running
      the same batch again replaces its own items instead of adding copies.
 2. On GitHub: open the `incoming` folder > **Add file > Upload files** > drag the zip in > **Commit changes**.

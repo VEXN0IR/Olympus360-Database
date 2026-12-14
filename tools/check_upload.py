@@ -147,6 +147,11 @@ def check(kind, tid, game, name, author, description, files):
         notes.append('%d cheat(s): %s.' % (len(names), ', '.join(names[:12]) + (' ...' if len(names) > 12 else '')))
     elif kind == 'patch':
         name, shown, files = check_patch(tid, name, files, notes)
+    elif kind == 'loader':                         # 1.5.1: PaP Loader, signed by V£XNØIR (checked in olydb)
+        version, files = olydb.loader_bundle(files, tid)
+        name, shown = 'PaP Loader %s' % version, 'loader.txt'
+        notes.append('PaP Loader %s, signed by V£XNØIR (signature and all %d files checked). Olympus 1.5.1+ installs it for '
+                     'Peer Pressure, or as a Dash Launch plugin on RGH/JTAG and BadUpdate.' % (version, len(files) - 2))
     else:
         bad = [n for n, _ in files if olydb.is_program(n)]
         if bad:
@@ -318,8 +323,8 @@ def add(kind, item_id, z, meta):
     if any(hashlib.sha1(open(os.path.join(d, r[0]), 'rb').read()).hexdigest() == hashlib.sha1(z).hexdigest()
            for r in rows if os.path.exists(os.path.join(d, r[0]))):
         raise Refused('Exactly the same upload is already in the database.')
-    if kind == 'patch':        # a game patch is known by its name (Olympus too): a new version replaces the old entry
-        old = [r for r in rows if r[1] == 'patch' and r[5] == name]
+    if kind in ('patch', 'loader'):   # a game patch is known by its name (Olympus too), and a game has one PaP Loader:
+        old = [r for r in rows if r[1] == kind and (kind == 'loader' or r[5] == name)]   # a new version replaces the old entry
         rows = [r for r in rows if r not in old]
         for r in old:
             if os.path.exists(os.path.join(d, r[0])):
