@@ -135,6 +135,38 @@ rc = check_upload.main()
 check('issue mode: form + attachment -> added as 5454081A-12.zip, credit = GitHub name',
       rc == 0 and os.path.exists(os.path.join(T, 'mods', '5454081A', '5454081A-12.zip'))
       and olydb.read_index(os.path.join(T, 'mods', '5454081A', 'index.txt'))[-1][4] == 'someone')
+# --- original Xbox saves (xbox1save)
+def x1(name):
+    return ('\ufeffName=%s\r\n' % name).encode('utf-16-le')
+x1files = [('UDATA/5454000e/TitleMeta.xbx', '\ufeffTitleName=Grand Theft Auto III\r\n'.encode('utf-16-le')),
+           ('UDATA/5454000e/TitleImage.xbx', b'\0' * 64), ('UDATA/5454000e/512AE4822CE8/SaveMeta.xbx', x1('1. THE EXCHANGE')),
+           ('UDATA/5454000e/512AE4822CE8/Data.b', os.urandom(4000))]
+zx, nx, mx = check_upload.check('xbox1save', '5454000E', 'Grand Theft Auto III', 'Story complete', 'me', '', x1files)
+zn = [n for n, _ in olydb.unpack(zx)]
+check('xbox1save: one save folder + title files -> stored flat (TitleMeta first, then the folder)',
+      zn == ['olympus.txt', 'TitleMeta.xbx', 'TitleImage.xbx', '512AE4822CE8/Data.b', '512AE4822CE8/SaveMeta.xbx']
+      and 'kind=xbox1save' in olydb.unpack(zx)[0][1].decode() and 'file=512AE4822CE8' in olydb.unpack(zx)[0][1].decode()
+      and '1. THE EXCHANGE' in nx[0])
+check('xbox1save: the folder alone (no UDATA path) is fine too',
+      check_upload.check('xbox1save', '5454000E', 'GTA III', 'x', 'me', '', [(n.split('/', 2)[2], b) for n, b in x1files])[0] is not None)
+check('xbox1save: refusals (two folders, wrong title folder, bad folder name, no data, no Name=, a program, stray file)',
+      refused(check_upload.check, 'xbox1save', '5454000E', 'G', 'n', '', '', x1files + [('UDATA/5454000e/7BC7C58D2CE8/SaveMeta.xbx', x1('2'))])
+      and refused(check_upload.check, 'xbox1save', '54540073', 'G', 'n', '', '', x1files)
+      and refused(check_upload.check, 'xbox1save', '5454000E', 'G', 'n', '', '', [('SAVE1/SaveMeta.xbx', x1('a')), ('SAVE1/Data.b', b'1')])
+      and refused(check_upload.check, 'xbox1save', '5454000E', 'G', 'n', '', '', [('512AE4822CE8/SaveMeta.xbx', x1('a'))])
+      and refused(check_upload.check, 'xbox1save', '5454000E', 'G', 'n', '', '', [('512AE4822CE8/SaveMeta.xbx', b'xx'), ('512AE4822CE8/Data.b', b'1')])
+      and refused(check_upload.check, 'xbox1save', '5454000E', 'G', 'n', '', '', [('512AE4822CE8/SaveMeta.xbx', x1('a')), ('512AE4822CE8/run.xbe', b'1')])
+      and refused(check_upload.check, 'xbox1save', '5454000E', 'G', 'n', '', '', x1files + [('readme.txt', b'hi')]))
+check('xbox1save: added under saves/ with kind xbox1save',
+      check_upload.add('xbox1save', '20', zx, mx) == 'saves/5454000E/5454000E-20.zip'
+      and olydb.read_index(os.path.join(T, 'saves', '5454000E', 'index.txt'))[0][1] == 'xbox1save')
+zp1, _, mp1 = check_upload.check('patch', '545400A3', 'GTA San Andreas', 'x', 'me', '', [('patch.txt', PT), ('code.bin', b'\x90' * 16)])
+w1 = check_upload.add('patch', '31', zp1, mp1)
+z2, _, meta2 = check_upload.check('patch', '545400A3', 'GTA San Andreas', 'x', 'me', '', [('patch.txt', PT.replace(b'about=Testing', b'about=Version 2')), ('code.bin', b'\x90' * 16)])
+w2 = check_upload.add('patch', '32', z2, meta2)
+prow = [r for r in olydb.read_index(os.path.join(T, 'mods', '545400A3', 'index.txt')) if r[1] == 'patch']
+check('patch: a new version with the same name replaces the old entry (one row, old zip deleted)',
+      len(prow) == 1 and prow[0][0] == '545400A3-32.zip' and not os.path.exists(os.path.join(T, w1)) and os.path.exists(os.path.join(T, w2)))
 shutil.rmtree(T)
 print('CHECKER TESTS:', 'ALL PASS' if not fails else '%d FAILED' % fails)
 sys.exit(1 if fails else 0)

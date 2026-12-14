@@ -13,6 +13,8 @@ saves/<TITLEID>/<TITLEID>-<id>.zip
 mods/games.txt                  Mods and Patches (cheats, mod files, game patches), same layout
 mods/<TITLEID>/index.txt
 mods/<TITLEID>/<TITLEID>-<id>.zip
+mods/<TITLEID>/<TITLEID>-<id>.json  a ported mod's manifest (its data is on GitHub Releases, see Ported mods)
+mods/<TITLEID>/<TITLEID>-<id>.md    the page GitHub shows for it (made by the checker; Olympus doesn't read it)
 ```
 
 Olympus fetches `<base>saves/games.txt` etc., where `<base>` is
@@ -36,10 +38,10 @@ file|kind|sha1|bytes|author|name|description
 
 | field | |
 |---|---|
-| file | the item's zip in the same folder; `[0-9A-F]{8}-[0-9A-Za-z]+.zip` |
-| kind | `save` (only in `saves/`), `cheats`, `files` or `patch` (only in `mods/`) |
-| sha1 | SHA-1 of the zip, 40 hex digits - Olympus refuses a download that doesn't match |
-| bytes | size of the zip |
+| file | the item's zip in the same folder; `[0-9A-F]{8}-[0-9A-Za-z]+.zip` (a ported mod: `.json`) |
+| kind | `save` (only in `saves/`), `cheats`, `files`, `patch` or `port` (only in `mods/`) |
+| sha1 | SHA-1 of the zip (or manifest), 40 hex digits - Olympus refuses a download that doesn't match |
+| bytes | size of the zip (or manifest) |
 | author, name | at most 39 / 63 characters, no `|` |
 | description | the rest of the line (may contain `|`), at most 119 characters, may be empty |
 
@@ -51,10 +53,10 @@ decompressor. Entries: `olympus.txt` first, then the item's files.
 `olympus.txt` (key=value, CRLF):
 ```
 olympus=1
-kind=save | cheats | files | patch
+kind=save | xbox1save | cheats | files | patch
 titleid=5454081A
 game=Bully: Scholarship Edition
-file=BullyFile0          (save: the save package's file name; cheats: <TITLEID>.savepatch; patch: patch.txt)
+file=BullyFile0          (save: the save package's file name; xbox1save: the save folder; cheats: <TITLEID>.savepatch; patch: patch.txt)
 name=100% story save
 author=V£XNØIR
 description=...
@@ -66,6 +68,12 @@ made=Olympus 360 Database
   header hash (0x32C = SHA-1 of 0x344 up to the first hash table, or up to the header size - whichever the
   package used). Olympus installs it as `Hdd1:\Content\<profile>\<TITLEID>\00000001\<file>`, setting that
   profile's IDs and this console's, then rehashes and signs it.
+- **xbox1save** (Olympus 1.5.0+; older versions skip it): one original Xbox save as the 360's backward
+  compatibility keeps it - the save folder (12 hex digits, holding `SaveMeta.xbx` with a `Name=` line and the
+  save's data files) plus, at the top, any of `TitleMeta.xbx`, `TitleImage.xbx`, `SaveImage.xbx`. Olympus copies
+  it to `Hdd1:\Compatibility\Xbox1\UDATA\<titleid in lower case>\` (asking before it replaces a save folder
+  with the same name). Original Xbox saves are signed with the game's own key, so they are not re-signed: they
+  only load in the same release of the game (same title ID).
 - **cheats**: exactly one `.savepatch`, CRLF. Olympus saves it as
   `Hdd1:\Olympus360\Patches\<TITLEID>\<item>.savepatch`.
 - **files**: data files with relative paths (`/` separators, ASCII, no `..`, no drive letters, no programs).
@@ -146,3 +154,126 @@ patches taken out) and which downloaded patches are in the game file, with their
 Upload: a .zip with `patch.txt` at the top (or in one folder) and its data files; the checker reads it like
 Olympus does, checks every operation against the file's size and refuses anything else in the zip.
 
+
+## Ported mods (manifest.json)
+
+A ported mod is a PC or PS2 mod converted for an Xbox 360 game (for example with BullyPort360). It changes
+several files in the game's folder - `Act\Act.img`, `Scripts\Scripts.img`, maybe the 2 GB `Stream\World.img`.
+The database keeps only its **manifest** (`mods/<TITLEID>/<TITLEID>-<id>.json`, index kind `port`) and a page
+made from it; the data lives on **GitHub Releases** of another repository. Olympus 360 1.2 and later download
+it straight to the drive, check it, back up every file it changes and can put them all back. Older versions
+of Olympus don't list ported mods. Schema: [`schema/port-manifest.schema.json`](schema/port-manifest.schema.json);
+reference checks: `tools/olyport.py` (Olympus: `src/oly_port.c`, same rules).
+
+Each file the mod changes is either:
+
+- **delta** - a VCDIFF delta ([RFC 3284](https://www.rfc-editor.org/rfc/rfc3284)) against the player's own
+  untouched file. Downloads stay small (only what the mod changed), and the database never hands out a game
+  file. Olympus refuses to apply it unless the player's file is exactly `from` (size + SHA-256).
+- **replace** - the whole file, at most **64 MiB** (new files, or small ones like `Config\dat\object.dat`).
+  Anything bigger must be a delta. If `from` is given, Olympus asks before replacing a file that isn't it.
+
+```json
+{
+ "olympus_port": 1,
+ "id": "bully-master-mod",                     3-24 of a-z 0-9 -; stays the same in every version of the mod
+ "version": "1.0",                             1-15 of A-Z a-z 0-9 . _ -
+ "titleid": "5454081A",
+ "game": "Bully: Scholarship Edition",         at most 63 bytes
+ "name": "Bully Master Mod",                   at most 63 bytes
+ "description": "One line, at most 119 bytes",
+ "source": { "platform": "PS2", "game": "Bully (USA)", "mod_version": "..." },     platform required
+ "target": { "platform": "Xbox 360", "game": "Bully: Scholarship Edition" },       optional
+ "port": { "tool": "BullyPort360", "version": "0.2.1" },
+ "credits": { "original": ["who made the mod"], "port": ["who ported it"], "thanks": [] },
+ "links": { "original": "https://...", "page": "https://..." },                    optional, GitHub page only
+ "save": "outside-mission",                    any | outside-mission | new-game
+ "warnings": ["Shown on the console before installing. One line each, at most 199 bytes, at most 16."],
+ "conflicts": ["other-mod-id"],                ported mods that can't be installed with this one
+ "notes": "Conversion and compatibility notes for the GitHub page (line breaks allowed, 8000 bytes).",
+ "downloads": [
+  { "id": "main", "type": "zip",  "url": "https://github.com/<owner>/<repo>/releases/download/<tag>/bmm-1.0.zip",
+    "size": 123456, "sha256": "<64 lowercase hex>" },
+  { "id": "world", "type": "file", "url": "https://github.com/<owner>/<repo>/releases/download/<tag>/World.img.vcdiff",
+    "size": 98765432, "sha256": "..." },
+  { "id": "big", "type": "file", "size": 2600000000, "sha256": "<of the joined file>", "parts": [
+    { "url": "https://github.com/<owner>/<repo>/releases/download/<tag>/Big.img.vcdiff.001", "size": 1992294400, "sha256": "..." },
+    { "url": "https://github.com/<owner>/<repo>/releases/download/<tag>/Big.img.vcdiff.002", "size": 607705600, "sha256": "..." } ] }
+ ],
+ "files": [
+  { "path": "Scripts/Scripts.img", "mode": "delta",
+    "from": { "size": 6207488, "sha256": "..." }, "to": { "size": 6213632, "sha256": "..." },
+    "data": { "download": "main", "member": "Scripts/Scripts.img.vcdiff" } },
+  { "path": "Config/dat/object.dat", "mode": "replace", "to": { "size": 45014, "sha256": "..." },
+    "data": { "download": "main", "member": "Config/dat/object.dat" } },
+  { "path": "Stream/World.img", "mode": "delta", "from": { ... }, "to": { ... }, "data": { "download": "world" } }
+ ]
+}
+```
+
+Optional, for mods that aren't plain file changes in the game's folder:
+
+```json
+ "root": "paploader",                         files go below PaP Loader's folder (<drive>\PaPLoader) instead of the game's
+ "requires": { "title_update": 18 },          Olympus looks for this title update and warns when it can't find it
+ "presets": [                                 2-8 whole-file variants, switched in Olympus after installing (no internet needed)
+  { "id": "zwr-perma", "label": "ZWR Vanilla + Perma-Perks", "about": "One line.",
+    "files": [ { "path": "scripts/maps/mp/gametypes_zm/_clientids.gsc", "to": { "size": 81234, "sha256": "..." },
+                 "data": { "download": "main", "member": "presets/zwr-perma/scripts/maps/mp/gametypes_zm/_clientids.gsc" } } ] },
+  { "id": "solo-ee-perma", "label": "Solo-EE + Perma-Perks", "files": [ ... ] }
+ ]
+```
+
+- `root`: `game` (default) or `paploader`. For `paploader`, Olympus installs into the first `PaPLoader` folder it finds
+  on Hdd1, then USB 1-3 - the order PaP Loader itself searches - and refuses when there is none (the loader isn't
+  installed). PaP Loader swaps a script the game loads for `PaPLoader\scripts\<asset path>` (compiled GSC only), so a
+  BO2 GSC mod is `scripts/maps/mp/gametypes_zm/_clientids.gsc`. The game's own files are never touched.
+- `presets`: each preset lists the same paths, each one of the `replace` files, with its own content (at most 64 MiB).
+  The first preset must equal what `files` installs. Olympus keeps every preset's files with the install and swaps them
+  in under a journal, so a power cut leaves the old or the new preset, never half of each. Remove still puts back
+  whatever was there before the mod.
+- `tools/olyport.py make --root paploader --requires-tu 18 --preset ID "Label" "About" DIR ...` builds all of this.
+
+Rules (the checker and Olympus both keep them):
+
+- JSON, UTF-8, at most 64 KB, no unknown keys, no key twice. Text fields are one line.
+- `downloads`: 1-16. `url` is a GitHub Releases download (`https://github.com/<owner>/<repository>/releases/download/<tag>/<file>`,
+  plain ASCII). Each is under 2 GiB (GitHub's limit per release file). Bigger data (a 2 GB+ World.img delta) is
+  split into **parts** instead of one `url`: 2-16 release files, each with its own `url`, `size` and `sha256`, which
+  Olympus downloads one after the other into one file (`size` and `sha256` are the joined file's; at most 4 GiB, and
+  32 parts in a manifest). Only `file` downloads can be split. `tools/olyport.py make` splits anything over 1900 MB
+  (`--part-size`). `type` **file** is the data itself;
+  **zip** is a zip **without compression** ("stored"; 7-Zip: compression level Store, `zip -0`), no zip64, no
+  password - the console has no decompressor. Every download is used by at least one file.
+- `files`: 1-64. `path` is below the game's folder: `/` between folders, plain ASCII, no `..`, none of
+  `< > : " \ | ? *`, each name at most 42 characters (FATX), at most 159 in all, no programs (`.xex`, `.xbe`,
+  `.exe`, ...), no path twice. `to` is the file afterwards; `from` is the untouched file (needed for a delta).
+  `data` names a download, and for a zip the `member` inside it. A `replace` file's download (type file) is
+  the file itself, so it must equal `to`.
+- Deltas: plain RFC 3284 - no secondary compression, the default code table - with a window making at most
+  16 MiB and its delta at most 24 MiB. xdelta3's Adler-32 per window and application header are fine.
+  `xdelta3 -e -S none -s <untouched> <modded> <out.vcdiff>` makes them; so does `tools/vcdiff.py make`.
+
+The checker downloads every file of a manifest from GitHub Releases (every part, then the joined file), checks size and SHA-256, reads each zip
+like the console does, checks every replace file's SHA-256 and reads every delta through (windows,
+instructions, that it doesn't read past `from`, and that it makes `to`'s size). It can't check what a delta
+makes without the game, so the console checks `to`'s SHA-256 before anything in the game folder changes. A
+new upload with the same `id` replaces the older version in the database.
+
+### On the console (Olympus 360 1.2)
+
+1. **Before anything changes**: the manifest is checked again; the game's folder is found; every target is
+   looked at - a delta's file must be exactly `from`, a file another installed mod changed is refused (remove
+   that one first), and so is a mod listed in `conflicts`. Olympus shows the mod, source platform, port tool,
+   credits, save rule, warnings and the files it changes, with the space it needs next to the free space on
+   that drive, and asks.
+2. **Download** each file straight to the drive (`<drive>\Olympus360\Ports\<TITLEID>\<id>-<hash>\dl\`), 256 KB
+   at a time, with SHA-256 on the way (parts joined into one file); an interrupted download carries on where it stopped.
+3. **Build** every new file beside the old ones (deltas applied from the untouched file; replace files
+   copied out of the download) and check its size and SHA-256. A mismatch stops here - nothing in the game
+   folder has changed.
+4. **Swap** with a journal: each original is moved (renamed, not copied, so a 2 GB World.img costs no extra
+   space) into `...\Ports\<TITLEID>\<id>-<hash>\backup\`, then the new file takes its place. If the console loses
+   power, Olympus finishes the job the next time it starts - putting every original back. (A drive that can't move
+   files between folders keeps the new file and the original beside the game's own: `<file>.olybak`.)
+5. **Remove** moves each original back and deletes files the mod added.

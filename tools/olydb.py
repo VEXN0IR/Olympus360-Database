@@ -4,7 +4,10 @@ Created by V£XNØIR. The formats are described in FORMAT.md. Everything here mu
 own readers (src/oly_db.c, src/oly_zip.c, src/oly_patch.c, src/oly_stfs.c)."""
 import hashlib, io, re, struct, zipfile
 
-KINDS = {'save': 'saves', 'cheats': 'mods', 'files': 'mods', 'patch': 'mods'}     # kind -> part of the database
+KINDS = {'save': 'saves', 'xbox1save': 'saves', 'cheats': 'mods', 'files': 'mods', 'patch': 'mods',
+         'port': 'mods'}                                                   # kind -> part of the database
+XBOX1_TITLE_FILES = ('TitleMeta.xbx', 'TitleImage.xbx', 'SaveImage.xbx')
+XBOX1_MAX = 8 << 20            # an original Xbox save, unpacked
 PROGRAMS = ('.xex', '.xbe', '.exe', '.dll', '.com', '.bat', '.cmd', '.ps1', '.sh', '.scr', '.msi', '.lnk')
 MAX_UPLOAD = 30 << 20          # zip as uploaded
 MAX_FILES = 200
@@ -234,3 +237,65 @@ INDEX_HEAD = '# file|kind|sha1|bytes|author|name|description (see FORMAT.md)\n'
 def write_index(path, rows):
     with open(path, 'w', encoding='utf-8', newline='\n') as f:
         f.write(INDEX_HEAD + ''.join('|'.join(r) + '\n' for r in rows))
+
+
+# ------------------------------------------------------------------ original Xbox saves (UDATA folders)
+def xbox1_text(b):
+    """the UTF-16LE Key=value text of a .xbx meta file (TitleMeta.xbx / SaveMeta.xbx), as a dict"""
+    try:
+        t = b.decode('utf-16-le')
+    except UnicodeDecodeError:
+        return {}
+    out = {}
+    for line in t.lstrip('\ufeff').replace('\x00', '').splitlines():
+        if '=' in line:
+            k, v = line.split('=', 1)
+            out[k.strip().lower()] = v.strip()
+    return out
+
+
+def xbox1_save(files, tid):
+    """an original Xbox save as the 360's backward compatibility keeps it (E:\\UDATA\\<titleid>\\<save folder>\\):
+    returns (save folder, save name, [(path in the item, bytes)]) or raises Refused.
+    Accepts the files from anywhere in the zip (UDATA\\<tid>\\..., <tid>\\..., or just the folders)."""
+    metas = [n for n, _ in files if n.split('/')[-1].lower() == 'savemeta.xbx']
+    if len(metas) != 1:
+        raise Refused('An original Xbox save upload must hold exactly one save folder (the one with SaveMeta.xbx) '
+                      '- found %d.' % len(metas))
+    parts = metas[0].split('/')
+    if len(parts) < 2:
+        raise Refused('SaveMeta.xbx must be inside the save\'s own folder (like 7BC7C58D2CE8/SaveMeta.xbx).')
+    folder = parts[-2].upper()
+    if not re.fullmatch(r'[0-9A-F]{12}', folder):
+        raise Refused('The save folder "%s" isn\'t an original Xbox save folder (12 hex digits).' % parts[-2])
+    base = '/'.join(parts[:-2])
+    if base and re.fullmatch(r'[0-9A-Fa-f]{8}', parts[-3] if len(parts) >= 3 else '') and parts[-3].upper() != tid:
+        raise Refused('The save is in folder %s, which is another title ID than %s.' % (parts[-3].upper(), tid))
+    out, total = [], 0
+    for n, b in files:
+        rel = n[len(base) + 1:] if base and n.startswith(base + '/') else (n if not base else None)
+        if rel is None:
+            raise Refused('Only one game\'s save can be uploaded at a time (%s is outside it).' % n)
+        bits = rel.split('/')
+        if len(bits) == 1 and bits[0] in XBOX1_TITLE_FILES:
+            out.append((bits[0], b))
+        elif len(bits) == 2 and bits[0].upper() == folder and safe_name(bits[1]) and not is_program(bits[1]):
+            out.append((folder + '/' + bits[1], b))
+        else:
+            raise Refused('"%s" doesn\'t belong in an original Xbox save (the save folder and TitleMeta.xbx, '
+                          'TitleImage.xbx, SaveImage.xbx only).' % n)
+        total += len(b)
+    if total > XBOX1_MAX:
+        raise Refused('That is bigger than an original Xbox save can be (%d MB).' % (XBOX1_MAX >> 20))
+    data = [p for p, _ in out if p.startswith(folder + '/') and p.split('/')[1].lower() != 'savemeta.xbx']
+    if not data:
+        raise Refused('The save folder holds no save data, only SaveMeta.xbx.')
+    meta = dict(out)[folder + '/' + parts[-1]]
+    name = xbox1_text(meta).get('name', '')
+    if not name:
+        raise Refused('SaveMeta.xbx has no Name= line (is it an original Xbox save?).')
+    tm = dict(out).get('TitleMeta.xbx')
+    if tm is not None and not xbox1_text(tm).get('titlename'):
+        raise Refused('TitleMeta.xbx has no TitleName= line.')
+    order = [f for f in XBOX1_TITLE_FILES if f in dict(out)] + sorted(p for p, _ in out if '/' in p)
+    return folder, name, [(p, dict(out)[p]) for p in order]
