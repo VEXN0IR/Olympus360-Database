@@ -1,57 +1,167 @@
 BO2-SR world records - zwr.gg Black Ops II Easter egg speedrun boards. Written by the Olympus 360 database's daily job (tools/bo2sr_wr.py); read by PaP Loader 1.3.1+.
-WR;zm_transit;maxis;bank;1;all;355000;Scottydogs007
+WR;zm_transit;maxis;bank;1;all;339000;Scottydogs007
+WR;zm_transit;maxis;bank;1;pc;339000;Scottydogs007
 WR;zm_transit;maxis;bank;2;all;253000;Scottydogs007 & Water13
+WR;zm_transit;maxis;bank;2;pc;253000;Scottydogs007 & Water13
+WR;zm_transit;maxis;bank;2;ps;486000;TNegrao & Smidjuholl
+WR;zm_transit;maxis;bank;2;xbox;327000;Hatcher & UltimateZenith1
 WR;zm_transit;maxis;bank;3;all;203000;Scottydogs007 & kaedon & Zo Raptr
+WR;zm_transit;maxis;bank;3;pc;203000;Scottydogs007 & kaedon & Zo Raptr
+WR;zm_transit;maxis;bank;3;ps;545000;TNegrao & Smidjuholl & JayKayGame
+WR;zm_transit;maxis;bank;3;xbox;292000;Hatcher & Raheem & UltimateZenith1
 WR;zm_transit;maxis;bank;4;all;208000;Excosis & J Dubs & Itzs Nukez & Ultimate
+WR;zm_transit;maxis;bank;4;pc;208000;Excosis & J Dubs & Itzs Nukez & Ultimate
+WR;zm_transit;maxis;bank;4;ps;571000;TNegrao & Smidjuholl & Smidjuholl2 & Mar
+WR;zm_transit;maxis;bank;4;xbox;292000;Ap3xedDragon6 & Hatcher & Raheem & Ultim
 WR;zm_transit;maxis;nobank;1;all;317000;Scottydogs007
+WR;zm_transit;maxis;nobank;1;pc;317000;Scottydogs007
 WR;zm_transit;maxis;nobank;2;all;257000;Scottydogs007 & ThatItalian
+WR;zm_transit;maxis;nobank;2;pc;257000;Scottydogs007 & ThatItalian
+WR;zm_transit;maxis;nobank;2;xbox;301000;Hatcher & UltimateZenith1
 WR;zm_transit;maxis;nobank;3;all;236000;Excosis & Piiq & J Dubs
+WR;zm_transit;maxis;nobank;3;pc;236000;Excosis & Piiq & J Dubs
+WR;zm_transit;maxis;nobank;3;xbox;336000;Hatcher & Raheem & UltimateZenith1
 WR;zm_transit;maxis;nobank;4;all;249000;Excosis & J Dubs & LokiTheGoddess & kaed
+WR;zm_transit;maxis;nobank;4;pc;249000;Excosis & J Dubs & LokiTheGoddess & kaed
+WR;zm_transit;maxis;nobank;4;xbox;324000;arr ber tran & Hatcher & Raheem & Ultima
 WR;zm_transit;rich;bank;1;all;656150;Frothy Milkshake
+WR;zm_transit;rich;bank;1;pc;656150;Frothy Milkshake
+WR;zm_transit;rich;bank;1;ps;2172000;dr_dovenschmirz
+WR;zm_transit;rich;bank;1;xbox;1271000;ggsilohs
 WR;zm_transit;rich;bank;2;all;445000;J Dubs & Excosis
+WR;zm_transit;rich;bank;2;pc;445000;J Dubs & Excosis
+WR;zm_transit;rich;bank;2;ps;731000;TNegrao & Smidjuholl
+WR;zm_transit;rich;bank;2;xbox;573000;Raheem & UltimateZenith1
 WR;zm_transit;rich;bank;3;all;420000;Frothy Milkshake & Itzs Nukez & Ultimate
+WR;zm_transit;rich;bank;3;pc;420000;Frothy Milkshake & Itzs Nukez & Ultimate
+WR;zm_transit;rich;bank;3;ps;731000;TNegrao & Smidjuholl & The_Ulti_Gamerz
+WR;zm_transit;rich;bank;3;xbox;495000;Hatcher & Raheem & UltimateZenith1
 WR;zm_transit;rich;bank;4;all;391000;sable & J Dubs & Excosis & Zo Raptr
+WR;zm_transit;rich;bank;4;pc;391000;sable & J Dubs & Excosis & Zo Raptr
+WR;zm_transit;rich;bank;4;ps;655000;TNegrao & Smidjuholl & Plasmid Jeff & Ja
+WR;zm_transit;rich;bank;4;xbox;467000;Ap3xedDragon6 & Hatcher & Raheem & Ultim
 WR;zm_transit;rich;nobank;1;all;710000;SecondaryColors
+WR;zm_transit;rich;nobank;1;pc;710000;SecondaryColors
+WR;zm_transit;rich;nobank;1;xbox;1192000;Hatcher
 WR;zm_transit;rich;nobank;2;all;546000;J Dubs & Excosis
+WR;zm_transit;rich;nobank;2;pc;546000;J Dubs & Excosis
+WR;zm_transit;rich;nobank;2;xbox;731000;Ap3xedDragon6 & Thomas Martinez
 WR;zm_transit;rich;nobank;3;all;441000;Frothy Milkshake & Itzs Nukez & Ultimate
+WR;zm_transit;rich;nobank;3;pc;441000;Frothy Milkshake & Itzs Nukez & Ultimate
+WR;zm_transit;rich;nobank;3;xbox;535000;Hatcher & Raheem & UltimateZenith1
 WR;zm_transit;rich;nobank;4;all;416000;Itzs Nukez & Hatcher & Raheem & Ultimate
+WR;zm_transit;rich;nobank;4;pc;416000;Itzs Nukez & Hatcher & Raheem & Ultimate
+WR;zm_transit;rich;nobank;4;ps;7867000;Remaster_DieRise & GamerTrex666 & Ex-HYD
+WR;zm_transit;rich;nobank;4;xbox;506000;arr ber tran & Hatcher & Raheem & Ultima
 WR;zm_highrise;maxis;bank;1;all;368000;Excosis
+WR;zm_highrise;maxis;bank;1;pc;368000;Excosis
 WR;zm_highrise;maxis;bank;2;all;312000;Excosis & JettLag
+WR;zm_highrise;maxis;bank;2;pc;312000;Excosis & JettLag
 WR;zm_highrise;maxis;bank;3;all;263000;Excosis & JettLag & Brianna
+WR;zm_highrise;maxis;bank;3;pc;263000;Excosis & JettLag & Brianna
 WR;zm_highrise;maxis;bank;4;all;236000;Raheem & UltimateZenith1 & Hatcher & Itz
+WR;zm_highrise;maxis;bank;4;pc;236000;Raheem & UltimateZenith1 & Hatcher & Itz
+WR;zm_highrise;maxis;bank;4;ps;863000;Joaco1503 & X_franckgar_X & X-X4ND3RZ0N3
+WR;zm_highrise;maxis;bank;4;xbox;309000;arr ber tran & Hatcher & Raheem & Ultima
 WR;zm_highrise;maxis;nobank;1;all;414000;Excosis
+WR;zm_highrise;maxis;nobank;1;pc;414000;Excosis
 WR;zm_highrise;maxis;nobank;2;all;424000;Excosis & JettLag
+WR;zm_highrise;maxis;nobank;2;pc;424000;Excosis & JettLag
 WR;zm_highrise;maxis;nobank;3;all;472000;Itzs Nukez & UltimateZenith1 & Excosis
+WR;zm_highrise;maxis;nobank;3;pc;472000;Itzs Nukez & UltimateZenith1 & Excosis
 WR;zm_highrise;maxis;nobank;4;all;382000;Excosis & Piiq & Kyve & JettLag
+WR;zm_highrise;maxis;nobank;4;pc;382000;Excosis & Piiq & Kyve & JettLag
+WR;zm_highrise;maxis;nobank;4;ps;1532000;Joaco1503 & X_franckgar_X & X-X4ND3RZ0N3
+WR;zm_highrise;maxis;nobank;4;xbox;493000;arr ber tran & Hatcher & Raheem & Ultima
 WR;zm_highrise;rich;bank;1;all;279000;bink
+WR;zm_highrise;rich;bank;1;pc;279000;bink
 WR;zm_highrise;rich;bank;2;all;245000;Itzs Nukez & UltimateZenith1
+WR;zm_highrise;rich;bank;2;pc;245000;Itzs Nukez & UltimateZenith1
 WR;zm_highrise;rich;bank;3;all;208000;Itzs Nukez & UltimateZenith1 & Excosis
+WR;zm_highrise;rich;bank;3;pc;208000;Itzs Nukez & UltimateZenith1 & Excosis
 WR;zm_highrise;rich;bank;4;all;168000;Itzs Nukez & Hatcher & UltimateZenith1 &
+WR;zm_highrise;rich;bank;4;pc;168000;Itzs Nukez & Hatcher & UltimateZenith1 &
+WR;zm_highrise;rich;bank;4;ps;413000;TNegrao & Smidjuholl & The_Ulti_Gamerz &
+WR;zm_highrise;rich;bank;4;xbox;202000;arr ber tran & Hatcher & Raheem & Ultima
 WR;zm_highrise;rich;nobank;1;all;382000;sable
+WR;zm_highrise;rich;nobank;1;pc;382000;sable
 WR;zm_highrise;rich;nobank;2;all;404000;Excosis & kaedon
+WR;zm_highrise;rich;nobank;2;pc;404000;Excosis & kaedon
 WR;zm_highrise;rich;nobank;3;all;412000;nikolaieu & sable & Zo Raptr
+WR;zm_highrise;rich;nobank;3;pc;412000;nikolaieu & sable & Zo Raptr
 WR;zm_highrise;rich;nobank;4;all;265000;Hatcher & Itzs Nukez & Raheem & Ultimate
+WR;zm_highrise;rich;nobank;4;pc;265000;Hatcher & Itzs Nukez & Raheem & Ultimate
+WR;zm_highrise;rich;nobank;4;ps;1217000;Joaco1503 & X_franckgar_X & X-X4ND3RZ0N3
+WR;zm_highrise;rich;nobank;4;xbox;319000;Raheem & Hatcher & Rorek1 & UltimateZeni
 WR;zm_buried;maxis;bank;1;all;730000;JettLag
+WR;zm_buried;maxis;bank;1;pc;730000;JettLag
 WR;zm_buried;maxis;bank;2;all;431000;Excosis & JettLag
+WR;zm_buried;maxis;bank;2;pc;431000;Excosis & JettLag
 WR;zm_buried;maxis;bank;3;all;369000;CmoiFlo & Kyve & Vexxo
+WR;zm_buried;maxis;bank;3;pc;369000;CmoiFlo & Kyve & Vexxo
+WR;zm_buried;maxis;bank;3;xbox;477000;Hatcher & Raheem & UltimateZenith1
 WR;zm_buried;maxis;bank;4;all;312000;CmoiFlo & Vexxo & Kyve & Scottydogs007
+WR;zm_buried;maxis;bank;4;pc;312000;CmoiFlo & Vexxo & Kyve & Scottydogs007
+WR;zm_buried;maxis;bank;4;ps;961000;TNegrao & Smidjuholl & The_Ulti_Gamerz &
+WR;zm_buried;maxis;bank;4;xbox;418000;arr ber tran & Hatcher & Raheem & Ultima
 WR;zm_buried;maxis;nobank;1;all;869000;JettLag
+WR;zm_buried;maxis;nobank;1;pc;869000;JettLag
 WR;zm_buried;maxis;nobank;2;all;532000;Excosis & JettLag
+WR;zm_buried;maxis;nobank;2;pc;532000;Excosis & JettLag
 WR;zm_buried;maxis;nobank;3;all;531000;Excosis & JettLag & Brianna
+WR;zm_buried;maxis;nobank;3;pc;531000;Excosis & JettLag & Brianna
+WR;zm_buried;maxis;nobank;3;xbox;550000;Hatcher & Raheem & UltimateZenith1
 WR;zm_buried;maxis;nobank;4;all;434000;Itzs Nukez & UltimateZenith1 & Raheem &
+WR;zm_buried;maxis;nobank;4;pc;434000;Itzs Nukez & UltimateZenith1 & Raheem &
+WR;zm_buried;maxis;nobank;4;xbox;534000;arr ber tran & Hatcher & Raheem & Ultima
 WR;zm_buried;rich;bank;1;all;499000;JettLag
-WR;zm_buried;rich;bank;2;all;443000;Excosis & JettLag
+WR;zm_buried;rich;bank;1;pc;499000;JettLag
+WR;zm_buried;rich;bank;2;all;430000;fragzl & Sleipy.
+WR;zm_buried;rich;bank;2;pc;430000;fragzl & Sleipy.
 WR;zm_buried;rich;bank;3;all;394000;Itzs Nukez & UltimateZenith1 & Excosis
+WR;zm_buried;rich;bank;3;pc;394000;Itzs Nukez & UltimateZenith1 & Excosis
 WR;zm_buried;rich;bank;4;all;336000;Itzs Nukez & UltimateZenith1 & Raheem &
+WR;zm_buried;rich;bank;4;pc;336000;Itzs Nukez & UltimateZenith1 & Raheem &
+WR;zm_buried;rich;bank;4;ps;889000;TNegrao & Smidjuholl & JayKayGame & mash
+WR;zm_buried;rich;bank;4;xbox;442000;arr ber tran & Hatcher & Raheem & Ultima
 WR;zm_buried;rich;nobank;1;all;651000;JettLag
+WR;zm_buried;rich;nobank;1;pc;651000;JettLag
 WR;zm_buried;rich;nobank;2;all;598000;Excosis & JettLag
+WR;zm_buried;rich;nobank;2;pc;598000;Excosis & JettLag
 WR;zm_buried;rich;nobank;3;all;681000;Piiq & Excosis & Krule
+WR;zm_buried;rich;nobank;3;pc;681000;Piiq & Excosis & Krule
 WR;zm_buried;rich;nobank;4;all;609000;Excosis & sable & JettLag & Brianna
+WR;zm_buried;rich;nobank;4;pc;609000;Excosis & sable & JettLag & Brianna
+WR;zm_buried;rich;nobank;4;xbox;675000;arr ber tran & Hatcher & Raheem & Ultima
 WR;zm_prison;-;-;1;all;1066000;J Dubs
+WR;zm_prison;-;-;1;pc;1066000;J Dubs
+WR;zm_prison;-;-;1;ps;1233000;raw_fork
+WR;zm_prison;-;-;1;xbox;1297000;Zboh115
 WR;zm_prison;-;-;2;all;1020000;Zombie Gee & Prompt
+WR;zm_prison;-;-;2;pc;1020000;Zombie Gee & Prompt
+WR;zm_prison;-;-;2;ps;1318000;TNegrao & Smidjuholl
+WR;zm_prison;-;-;2;xbox;1646000;mmjp08 & bTm Mich
 WR;zm_prison;-;-;3;all;865000;Excosis & Piiq & Kyve
+WR;zm_prison;-;-;3;pc;865000;Excosis & Piiq & Kyve
+WR;zm_prison;-;-;3;ps;1150000;GregFPS & Invisible Hole & Code Name Spa
+WR;zm_prison;-;-;3;xbox;1101000;GregFPS & TTS4life & Code Name Spaghetti
 WR;zm_prison;-;-;4;all;741000;Frothy Milkshake & Emrys & sable & Zo Ra
+WR;zm_prison;-;-;4;pc;741000;Frothy Milkshake & Emrys & sable & Zo Ra
+WR;zm_prison;-;-;4;ps;1041000;TNegrao & Smidjuholl & Plasmid Jeff & Ja
+WR;zm_prison;-;-;4;xbox;934000;Jonnythegiraffe & LilReese3O0 & Raheem &
 WR;zm_tomb;-;-;1;all;2105000;Dank Slushie
+WR;zm_tomb;-;-;1;pc;2105000;Dank Slushie
+WR;zm_tomb;-;-;1;ps;3498000;A9UA
+WR;zm_tomb;-;-;1;xbox;2926000;Hatcher
 WR;zm_tomb;-;-;2;all;1784000;canceladopelamae & Dank Slushie
+WR;zm_tomb;-;-;2;pc;1784000;canceladopelamae & Dank Slushie
+WR;zm_tomb;-;-;2;ps;2556000;Code Name Spaghetti & edfred69
+WR;zm_tomb;-;-;2;xbox;2231000;Al Triola & xxkrazykillaxxz
 WR;zm_tomb;-;-;3;all;1711000;Dank Slushie & Huth & SnowyStricken
+WR;zm_tomb;-;-;3;pc;1711000;Dank Slushie & Huth & SnowyStricken
+WR;zm_tomb;-;-;3;ps;2559000;Chouan & LaTeX-AnGxL & Zombiefathers
+WR;zm_tomb;-;-;3;xbox;2815000;GamerOneil & Plasmid Jeff & KillerChaz
 WR;zm_tomb;-;-;4;all;1633000;Faronsson & Huth & Dank Slushie & Scotty
+WR;zm_tomb;-;-;4;pc;1633000;Faronsson & Huth & Dank Slushie & Scotty
+WR;zm_tomb;-;-;4;ps;2137000;TNegrao & Smidjuholl & The_Ulti_Gamerz &
+WR;zm_tomb;-;-;4;xbox;2168000;GamerOneil & Mossy & Fear and L0athe & P
