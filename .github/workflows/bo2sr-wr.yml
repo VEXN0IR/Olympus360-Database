@@ -27,14 +27,19 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
+      - uses: actions/checkout@v5         # Node 24 (v4 ran on Node 20: the deprecation warning); the runner's own Python 3 is used
 
       - name: Read zwr.gg
-        run: python3 tools/bo2sr_wr.py fetch --previous bo2sr/wr.txt --out "$RUNNER_TEMP/wr.txt" --report "$RUNNER_TEMP/report.md"
+        run: python3 tools/bo2sr_wr.py fetch --previous bo2sr/wr.txt --out "$RUNNER_TEMP/wr.txt" --report "$RUNNER_TEMP/report.md" --save-dir "$RUNNER_TEMP/zwr-pages"
+
+      - name: Keep the pages read (Artifacts, 7 days - for when a page can't be read)
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: zwr-pages
+          path: ${{ runner.temp }}/zwr-pages
+          retention-days: 7
+          if-no-files-found: ignore
 
       - name: Show what was read
         run: cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"
