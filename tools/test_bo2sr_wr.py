@@ -98,6 +98,46 @@ def main():
     check('every line has 8 fields and nothing PaP Loader would refuse',
           all(len(l.split(';')) == 8 and not any(c in l.split(';')[7] for c in ',/|=') and int(l.split(';')[6]) > 0 for l in wr), wr)
 
+    # 2026-12-14: zwr.gg's real rows are <div>s, not a <table> (the first job run read nothing). The same content in
+    # div rows: the side tabs, per block the pagination, View Rules, the Submit link and the platform filter, then a
+    # "Solo" / "N Player" label, header cells and the rows (rank, profile links + an empty video link, the time as a
+    # link, a platform icon), pagination after the rows too.
+    def drow(rank, names, t, plat, row_attr=False):
+        ps = ' '.join('<a href="https://zwr.gg/players/%s/" title="View Profile">%s</a>' % (base64.b64encode(n.encode()).decode().rstrip('='), n) for n in names)
+        icon = '<i class="fa-brands fa-%s"></i>' % plat if plat and not row_attr else '<span class="platform"></span>'
+        ra = ' data-platform="%s"' % plat if plat and row_attr else ''
+        return ('<div class="lb-row"%s><div class="lb-cell rank">%s</div><div class="lb-cell players">%s '
+                '<a href="https://youtube.com/watch?v=x" title="Video"><svg><path d="M0"/></svg></a></div>'
+                '<div class="lb-cell time"><a href="https://youtube.com/watch?v=x">%s</a></div><div class="lb-cell plat">%s</div></div>'
+                % (ra, rank, ps, t, icon))
+    def dboard(label, rows, row_attr=False):
+        return ('<div class="board"><p class="board-label">%s</p><div class="lb-head"><div>Rank</div><div>Players</div><div>Time</div>'
+                '<div>Platform</div></div>%s<nav class="pages"><a href="?p=1">1</a> <a href="?p=2">2</a></nav></div>'
+                % (label, ''.join(drow(*r, row_attr=row_attr) for r in rows)))
+    def dblock(map_, sub, boards, row_attr=False):
+        return ('<section><div class="pagination"><a>1</a><a>2</a><a>3</a><a>4</a></div><a href="/rules/">View Rules</a>%s'
+                '<div class="filters"><button>Default</button><button data-p="pc">PC</button><button data-p="xbox">Xbox</button>'
+                '<button>Playstation</button></div>%s</section>' % (submit(map_, sub), ''.join(dboard(l, r, row_attr) for l, r in boards)))
+    pages2 = os.path.join(td, 'pages2')
+    os.makedirs(pages2)
+    dr = ('<html><head><title>Die Rise - EE Speedrun - Black Ops 2 | Zombies World Records</title><script>var x = "Solo 1 9:99";</script></head>'
+          '<body><nav><a>Richtofen\'s Side (With Bank)</a><a>Maxis\'s Side (No Bank)</a></nav>'
+          + dblock('die-rise', 'richtofen', [('Solo', [(1, ['bink'], '4:39', 'xbox'), (2, ['JettLag'], '4:40.45', 'pc'), (3, ['Krule'], '4:40.75', '')]),
+                                           ('2 Player', [(1, ['fragzl', 'Sleipy.'], '7:10', '')])])
+          + dblock('die-rise', 'maxis-nobank', [('Solo', [(1, ['Excosis'], '6:54', '')]), ('4 Player', [(1, ['A', 'B', 'C', 'D'], '1:02:03', 'playstation')])], True)
+          + '<footer>&copy; 2018-2026 Zombies World Records 12:30</footer></body></html>')
+    open(os.path.join(pages2, 'die-rise.html'), 'w', encoding='utf-8').write(dr)
+    out2 = os.path.join(td, 'wr2.txt')
+    bo2sr_wr.main(['fetch', '--previous', prev, '--out', out2, '--from-dir', pages2, '--save-dir', os.path.join(td, 'saved')])
+    wr2 = [l for l in open(out2, encoding='ascii').read().splitlines() if l.startswith('WR;zm_highrise')]
+    want2 = {'WR;zm_highrise;rich;bank;1;all;279000;bink', 'WR;zm_highrise;rich;bank;1;xbox;279000;bink',
+             'WR;zm_highrise;rich;bank;1;pc;280450;JettLag', 'WR;zm_highrise;rich;bank;2;all;430000;fragzl & Sleipy.',
+             'WR;zm_highrise;maxis;nobank;1;all;414000;Excosis', 'WR;zm_highrise;maxis;nobank;4;all;3723000;A & B & C & D',
+             'WR;zm_highrise;maxis;nobank;4;ps;3723000;A & B & C & D'}
+    check('fetch: <div> rows (zwr.gg\'s real layout): every board, platforms from icons or the row, pagination/filters/scripts/footer ignored',
+          set(wr2) == want2, sorted(set(wr2) ^ want2))
+    check('fetch: --save-dir keeps each page read', os.path.exists(os.path.join(td, 'saved', 'die-rise.html')))
+
     # publish, dry run, in a copy of the database
     db = os.path.join(td, 'db')
     shutil.copytree(os.path.dirname(HERE), db, ignore=shutil.ignore_patterns('.git', '__pycache__'))
