@@ -1,4 +1,4 @@
-# BO2-SR Speedrun & Anti-Cheat 2.0
+# BO2-SR Speedrun & Anti-Cheat 2.1
 
 **Call of Duty: Black Ops II** (415608C3) · ported mod · id `bo2-sr-speedrun` · manifest [`415608C3-bo2srspeedrun.json`](415608C3-bo2srspeedrun.json)
 
@@ -16,7 +16,7 @@ Timer, splits, attempts and a live verification line with tamper checks for BO2 
 ## Before you install
 
 - The standard preset writes your offline profile's perma-perk stats, as farming does.
-- Needs PaP Loader 1.1.4 or newer (1.3.2 for VERIFIED, the signed split log, personal bests and world records), Peer Pressure sideload, Title Update 18.
+- Needs PaP Loader 1.1.4 or newer (1.4.1 for VERIFIED, the signed split log, personal bests and world records), Peer Pressure or Dash Launch, Title Update 18.
 - Offline and System Link only: on Xbox Live it does nothing.
 
 Installs into PaP Loader's folder (<drive>\PaPLoader, for GSC scripts), not the game's folder.
@@ -34,21 +34,21 @@ Olympus installs the first one; switch any time in Olympus (the mod's screen > p
 
 | File | How | Size after |
 |---|---|---|
-| `scripts/maps/mp/gametypes_zm/_clientids.gsc` | replaced or added | 30.7 KB |
+| `scripts/maps/mp/gametypes_zm/_clientids.gsc` | replaced or added | 40.3 KB |
 
 ## Downloads
 
-- [bo2-sr-speedrun-2.0.zip](https://github.com/VEXN0IR/Olympus360-Database/releases/download/bo2-sr-2.4/bo2-sr-speedrun-2.0.zip) – 92.6 KB, SHA-256 `07b959ee89d8ba63b5c4e30754e3a1eb1561398e6affb19a0abe39a69ee685d5`
+- [bo2-sr-speedrun-2.1.zip](https://github.com/VEXN0IR/Olympus360-Database/releases/download/bo2-sr-2.6/bo2-sr-speedrun-2.1.zip) – 121.4 KB, SHA-256 `34bd2e6a773f114f0e8d95397fd583bba91e900123c1e040d672de55d8d2bcbf`
 
 Install it with **Olympus 360** (HDD Saves > a profile > A, or Online Database > Mods and Patches): it checks your files, backs up every file it changes and can put them all back.
 
 ## Notes
 
 ```
-BO2-SR Speedrun & Anti-Cheat v2.0 (patch_bo2_speedrun) for Black Ops II Zombies on the Xbox 360 (TU18). Created by V£XNØIR.
+BO2-SR Speedrun & Anti-Cheat v2.1 (patch_bo2_speedrun) for Black Ops II Zombies on the Xbox 360 (TU18). Created by V£XNØIR.
 
 Everything sits in the very bottom-left corner of the screen, under the perks, so it covers nothing and the top corners stay free for face cams and LiveSplit:
-- Row 1: timer and last split. Splits: power, the first gun out of the Pack-a-Punch machine, every Easter egg stage. The timer freezes when the main Easter egg is done.
+- Splits: your Easter egg route step by step on TranZit, Die Rise, Buried, Mob of the Dead and Origins (2.1, below). The timer freezes when the main Easter egg is done.
 - Row 2, the verification line: session ID, attempt, live frame, a 4-hex check, VANILLA or SOLO-EE, then V/U/? and the first 8 hex of this script's SHA-256.
 
 The live frame counts server frames since the map started (20 a second) and is redrawn every frame, so a slowed or spliced video shows up. It is a number, not text, so it never fills the game's text table.
@@ -106,6 +106,17 @@ Leaderboard rules: the standard preset never touches your starting points (500) 
 
 1.7:
 - Works with Solo-EE 1.2's Mob of the Dead helper: the helper gets no perma-perks or bank, doesn't affect yours, and its arrival is logged (HELPER).
+
+2.1:
+- Your Easter egg routes as the splits:
+  - TranZit Richtofen: Power On, Jet Gun, 25 Explosives, EMP Grenades, 4 Lamp Posts. Maxis: Power On, Power Off, EMP Grenades, Avogadro, EMP Avogadro, Lamps.
+  - Die Rise Richtofen: Power On, Trample Steam, Nav Table (optional), Sliquifier, Elevators, Floor Symbols, Dragon Orbs, Sliquify Orbs, Sacrifice. Maxis: Trample Steam, Power On, Nav Table, Elevators, Floor Symbols, Dragon Orbs, Buddha Kills, PAP Knife, 4 Tramples, 2 Orbs, Galvaknuckles, Spire (Maxis now stops at the spire).
+  - Buried Richtofen: Free Arthur, Power On, Guillotine, Freeze Orbs, Lantern, Cipher Signs, Wisp + Souls, Round Infinity, Maze Levers, Sharpshooter. Maxis: Free Arthur, Power On, Gallows, Break Orbs, Lantern, Cipher Signs, Wisp Escort, Maze Bells, Sharpshooters.
+  - Mob of the Dead: Key & Dogs, Plane Built, Flight 1, Spoon & Skulls, Flight 2, Flight 3, Spiral Numbers, Audio Headsets, Final Flight, Showdown.
+  - Origins: 6 Generators, Gramophone, Build Staffs, Upgrade Staffs, 4 Soul Chests, G-strikes, Ascend, Rain Fire, Unleash Horde, Winged Beast, Raise Hell, Freedom.
+- The side is found by itself (TranZit, Die Rise, Buried) from the first step only that side does, or at the start when the game only offers one side. The title shows it, and the PB and World Record rows switch to that side's. One PB per side (needs PaP Loader 1.4.1).
+- The route's next steps are listed in grey even without a PB.
+- Buried's end compares with the right side's world record.
 
 2.0:
 - The timers count during the run, for real this time: they started at 0, and the game refuses a 0 start for tenths timers ("time should be > 0"), which stopped the script there. They start at 0.05 s now. The round number counts up again (it stopped at 1 for the same reason).

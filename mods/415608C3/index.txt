@@ -1,6 +1,6 @@
 # file|kind|sha1|bytes|author|name|description (see FORMAT.md)
 415608C3-bo2soloee.json|port|1fafa4e7c1659cbd8e1e6774290a9543e440a7e0|3883|V£XNØIR|BO2 Solo-EE Offline 1.3|TranZit, Die Rise and Buried Easter eggs with fewer than 4 players, offline. Nothing else.
-415608C3-bo2srspeedrun.json|port|c6d8907deefd2198157767c25a93fe81cb464169|9221|V£XNØIR|BO2-SR Speedrun & Anti-Cheat 2.0|Timer, splits, attempts and a live verification line with tamper checks for BO2 Zombies (offline).
 415608C3-bo2srmenu.json|port|c41dd0a87108cdcf914af36a437de28bcc0243d1|6177|V£XNØIR|Element 115 Menu (test build) 1.9|Mod menu for testing BO2 Zombies mods: god mode, no clip, weapons, teleports. Flags speedrun runs.
-415608C3-paploader.zip|loader|0b971d83060faa0655754a37086ebe3d04436db4|695089|V£XNØIR|PaP Loader 1.4.0|Runs BO2-SR. Peer Pressure, or Dash Launch (RGH/JTAG, BadUpdate). Off on Xbox Live.
 415608C3-bo2srwr.json|port|4acf75bb1f653db0faea14ff09fd4096dc329fc8|1340|V£XNØIR|BO2-SR World Records 2026.12.15|zwr.gg BO2 Easter egg speedrun world records for the BO2-SR speedrun HUD. Updated daily.
+415608C3-bo2srspeedrun.json|port|28d57a99c45873a39be0362ea4a17c6cdb91b3d7|10739|V£XNØIR|BO2-SR Speedrun & Anti-Cheat 2.1|Timer, splits, attempts and a live verification line with tamper checks for BO2 Zombies (offline).
+415608C3-paploader.zip|loader|1cab5f8437b6aa5db6b753e5fd9fa3dde8e3b825|695089|V£XNØIR|PaP Loader 1.4.1|Runs BO2-SR. Peer Pressure, or Dash Launch (RGH/JTAG, BadUpdate). Off on Xbox Live.
