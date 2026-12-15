@@ -1,7 +1,7 @@
 {
  "olympus_port": 1,
  "id": "bo2-sr-world-records",
- "version": "2026.12.15",
+ "version": "2026.12.15.2",
  "titleid": "415608C3",
  "game": "Call of Duty: Black Ops II",
  "name": "BO2-SR World Records",
@@ -35,9 +35,9 @@
  "downloads": [
   {
    "id": "main",
-   "url": "https://github.com/VEXN0IR/Olympus360-Database/releases/download/bo2sr-wr-2026.12.15/bo2-sr-world-records-2026.12.15.zip",
+   "url": "https://github.com/VEXN0IR/Olympus360-Database/releases/download/bo2sr-wr-2026.12.15.2/bo2-sr-world-records-2026.12.15.2.zip",
    "size": 11149,
-   "sha256": "fdcceb77806115472c9ab9b23427267987157000796dcc605f4ba42f1021c060",
+   "sha256": "741392a06e9e5ae397503787060de17d3735e4bd0155722d8486d7cde7994b85",
    "type": "zip"
   }
  ],
@@ -47,7 +47,7 @@
    "mode": "replace",
    "to": {
     "size": 11033,
-    "sha256": "24e3987fc7633cc0ffbf21426708175171b1e300fe7ef6cba3293895dd2024dd"
+    "sha256": "b10c619fe66e4985f3f9c0829b23fc2fac4529353959a380a0ae66084bb2ba1e"
    },
    "data": {
     "download": "main",

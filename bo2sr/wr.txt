@@ -27,7 +27,7 @@ WR;zm_transit;maxis;nobank;4;xbox;324000;arr ber tran & Hatcher & Raheem & Ultim
 WR;zm_transit;rich;bank;1;all;656150;Frothy Milkshake
 WR;zm_transit;rich;bank;1;pc;656150;Frothy Milkshake
 WR;zm_transit;rich;bank;1;ps;2172000;dr_dovenschmirz
-WR;zm_transit;rich;bank;1;xbox;1271000;ggsilohs
+WR;zm_transit;rich;bank;1;xbox;1022000;ggsilohs
 WR;zm_transit;rich;bank;2;all;445000;J Dubs & Excosis
 WR;zm_transit;rich;bank;2;pc;445000;J Dubs & Excosis
 WR;zm_transit;rich;bank;2;ps;731000;TNegrao & Smidjuholl
