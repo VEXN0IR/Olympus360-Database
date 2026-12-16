@@ -3,4 +3,4 @@
 415608C3-bo2srspeedrun.json|port|903df240781cf4bf547e904cc993c1126d20550f|7521|V£XNØIR|BO2-SR Speedrun & Anti-Cheat 2.2|Timer, splits, attempts and a live verification line with tamper checks for BO2 Zombies (offline).
 415608C3-bo2soloee.json|port|f3f3903461e9f1299a6776305904fb91a1562710|4554|V£XNØIR|BO2 Solo-EE Offline 1.4|Fewer-player Easter eggs offline, exactly as the PC Easter egg timer allows (HuthTV T6EE 6.4). Nothing else.
 415608C3-paploader.zip|loader|3d8a5e28732d881f260781560ce101f9b05c18eb|695089|V£XNØIR|PaP Loader 1.4.2|Runs BO2-SR. Peer Pressure, or Dash Launch (RGH/JTAG, BadUpdate). Off on Xbox Live.
-415608C3-bo2srwr.json|port|ac8ffefb8abd08db1a0760b73bc7f8cf620de879|1346|V£XNØIR|BO2-SR World Records 2026.12.15.2|zwr.gg BO2 Easter egg speedrun world records for the BO2-SR speedrun HUD. Updated daily.
+415608C3-bo2srwr.json|port|c45cc70753462f83e90842f8d8f67958e49d6e51|1336|V£XNØIR|BO2-SR World Records 2026.12.16|zwr.gg BO2 Easter egg speedrun world records for the BO2-SR speedrun HUD. Updated daily.
